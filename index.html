@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Work From Anywhere — BPS Provinsi Sumatera Barat</title>
+  <meta name="description" content="Work From Anywhere — Connected Beyond Distance — BPS Provinsi Sumatera Barat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Emil Kowalski Motion Design System & BPS Sumbar WFA Visual Tokens
+       ========================================================================== */
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-subtle: #f7f9fc;
+      --blue-deep: #214e8a;
+      --blue-primary: #2a60a8;
+      --blue-mid: #4e88d4;
+      --blue-sky: #85bcf3;
+      --blue-soft: #eef5ff;
+      --blue-border: rgba(42, 96, 168, 0.14);
+      --blue-border-hover: rgba(42, 96, 168, 0.34);
+
+      --text-primary: #162438;
+      --text-secondary: #516278;
+      --text-muted: #7b8ba1;
+
+      --accent-presensi: #0d9488;
+      --accent-materi: #d97706;
+      --accent-vb: #4f46e5;
+
+      /* Emil Kowalski Signature Easing Curves */
+      --ease-out-Quint: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+      /* Shadows */
+      --shadow-card:
+        0 1px 2px rgba(22, 36, 56, 0.04),
+        0 8px 24px -6px rgba(42, 96, 168, 0.08);
+      --shadow-card-hover:
+        0 2px 4px rgba(22, 36, 56, 0.05),
+        0 18px 38px -10px rgba(42, 96, 168, 0.18);
+      --shadow-dock:
+        0 -4px 28px rgba(42, 96, 168, 0.22),
+        0 10px 30px rgba(33, 78, 138, 0.25);
+
+      /* Safe Area Insets */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+
+      --gutter-x: clamp(16px, 4.2vw, 60px);
+      --container-max: 1340px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      isolation: isolate;
+    }
+
+    img, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       Decorative Vector Layers (Faithful to Gray Green Bold Pitch Deck PNG)
+       ========================================================================== */
+    .canvas-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-ribbon-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ribbon-path {
+      stroke-dasharray: 4200;
+      stroke-dashoffset: 4200;
+      animation: drawRibbon 1.8s var(--ease-out-expo) 0.05s forwards;
+    }
+
+    @keyframes drawRibbon {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .corner-top-right {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: clamp(72px, 9.5vw, 155px);
+      height: auto;
+      opacity: 0;
+      transform: translate(16px, -16px);
+      animation: cornerIn 0.75s var(--ease-out-Quint) 0.15s forwards;
+    }
+
+    .loop-bottom-left {
+      position: absolute;
+      left: -14px;
+      bottom: clamp(48px, 7vh, 84px);
+      width: clamp(95px, 14vw, 245px);
+      height: auto;
+      opacity: 0;
+      transform: translate(-18px, 18px);
+      animation: cornerIn 0.85s var(--ease-out-Quint) 0.22s forwards;
+    }
+
+    .wave-bottom-right {
+      position: absolute;
+      right: -10px;
+      bottom: clamp(46px, 7vh, 82px);
+      width: clamp(90px, 13vw, 230px);
+      height: auto;
+      opacity: 0;
+      transform: translate(18px, 18px);
+      animation: cornerIn 0.85s var(--ease-out-Quint) 0.28s forwards;
+    }
+
+    @keyframes cornerIn {
+      to {
+        opacity: var(--decor-opacity, 1);
+        transform: translate(0, 0);
+      }
+    }
+
+    /* ==========================================================================
+       Entrance Stagger Choreography (Emil Kowalski blur + translateY + scale)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(14px) scale(0.985);
+      animation: emilReveal 0.68s var(--ease-out-Quint) forwards;
+      animation-delay: var(--delay, 0ms);
+      will-change: transform, opacity, filter;
+    }
+
+    @keyframes emilReveal {
+      0% {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       Top Header Bar (BPS Provinsi Sumatera Barat + BerAKHLAK)
+       ========================================================================== */
+    .site-header {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding:
+        calc(clamp(14px, 2.6vh, 30px) + var(--safe-top))
+        calc(var(--gutter-x) + var(--safe-right))
+        8px
+        calc(var(--gutter-x) + var(--safe-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .brand-bps {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1 1 auto;
+      max-width: 66%;
+      text-decoration: none;
+      transition: transform 220ms var(--ease-out-Quint), opacity 220ms ease;
+    }
+
+    .brand-bps:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-bps:active {
+      transform: scale(0.98);
+    }
+
+    .brand-bps img {
+      max-height: clamp(26px, 3.8vw, 52px);
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    .brand-berakhlak {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 1 auto;
+      max-width: 30%;
+      min-width: 0;
+    }
+
+    .brand-berakhlak img {
+      max-height: clamp(28px, 4.1vw, 58px);
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       Main Content Stage (Adaptive Fluid Layout Across All Devices)
+       ========================================================================== */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding:
+        clamp(8px, 1.8vh, 22px)
+        calc(var(--gutter-x) + var(--safe-right))
+        clamp(14px, 2.4vh, 26px)
+        calc(var(--gutter-x) + var(--safe-left));
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: clamp(20px, 3.8vw, 56px);
+      z-index: 5;
+    }
+
+    .hero-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 2.5vh, 28px);
+    }
+
+    .headline-group {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(2px, 0.6vh, 6px);
+    }
+
+    .hero-title {
+      font-weight: 800;
+      font-size: clamp(1.95rem, 4.1vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--blue-primary);
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-weight: 500;
+      font-size: clamp(1rem, 1.65vw, 1.42rem);
+      line-height: 1.35;
+      color: var(--blue-primary);
+      letter-spacing: -0.005em;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       Interactive Cards Grid (Emil Kowalski Shared Highlight + Tactile Press)
+       ========================================================================== */
+    .cards-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .cards-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 1.2vw, 15px);
+    }
+
+    .hover-spotlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(42, 96, 168, 0.055), rgba(133, 188, 243, 0.12));
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      transition:
+        transform 260ms var(--ease-out-Quint),
+        width 260ms var(--ease-out-Quint),
+        height 260ms var(--ease-out-Quint),
+        opacity 180ms ease;
+      will-change: transform, width, height, opacity;
+    }
+
+    .link-card {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.4vh, 14px);
+      padding: clamp(14px, 1.6vw, 19px) clamp(15px, 1.7vw, 20px);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--blue-border);
+      box-shadow: var(--shadow-card);
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition:
+        transform 220ms var(--ease-out-Quint),
+        box-shadow 240ms var(--ease-out-Quint),
+        border-color 200ms ease,
+        background-color 200ms ease;
+      will-change: transform;
+    }
+
+    .link-card--primary {
+      background: linear-gradient(145deg, #24579c 0%, #2f6ec0 58%, #4d8ee0 100%);
+      border-color: rgba(33, 78, 138, 0.4);
+      color: #ffffff;
+      box-shadow:
+        0 2px 6px rgba(33, 78, 138, 0.16),
+        0 14px 30px -8px rgba(42, 96, 168, 0.38);
+    }
+
+    .link-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(42, 96, 168, 0.08),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 240ms ease;
+      pointer-events: none;
+    }
+
+    .link-card--primary::before {
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.2),
+        transparent 65%
+      );
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .link-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--blue-border-hover);
+        box-shadow: var(--shadow-card-hover);
+      }
+
+      .link-card--primary:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        box-shadow:
+          0 4px 10px rgba(33, 78, 138, 0.22),
+          0 22px 42px -10px rgba(42, 96, 168, 0.5);
+      }
+
+      .link-card:hover::before {
+        opacity: 1;
+      }
+
+      .link-card:hover .card-arrow svg {
+        transform: translate(2px, -2px);
+      }
+
+      .link-card:hover .card-icon {
+        transform: scale(1.06);
+      }
+    }
+
+    .link-card:active {
+      transform: scale(0.972) translateY(0) !important;
+      transition-duration: 110ms;
+    }
+
+    .link-card:focus-visible {
+      outline: 2px solid var(--blue-primary);
+      outline-offset: 3px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: clamp(40px, 3.3vw, 44px);
+      height: clamp(40px, 3.3vw, 44px);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 240ms var(--ease-out-Quint);
+    }
+
+    .card-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .link-card--primary .card-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    }
+
+    .card-icon--presensi {
+      background: rgba(13, 148, 136, 0.1);
+      color: var(--accent-presensi);
+    }
+
+    .card-icon--materi {
+      background: rgba(217, 119, 6, 0.11);
+      color: var(--accent-materi);
+    }
+
+    .card-icon--vb {
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--accent-vb);
+    }
+
+    .card-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(22, 36, 56, 0.05);
+      border: 1px solid rgba(22, 36, 56, 0.09);
+      color: var(--text-muted);
+    }
+
+    .link-card--primary .kbd-hint {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .card-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(42, 96, 168, 0.06);
+      color: var(--blue-primary);
+      transition: background-color 200ms ease, color 200ms ease;
+      flex-shrink: 0;
+    }
+
+    .link-card--primary .card-arrow {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .card-arrow svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 220ms var(--ease-out-Quint);
+    }
+
+    .card-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-tag {
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .link-card--primary .card-tag {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .card-title {
+      font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .link-card--primary .card-title {
+      color: #ffffff;
+    }
+
+    .card-subtitle {
+      font-size: clamp(0.74rem, 0.84vw, 0.79rem);
+      line-height: 1.42;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .link-card--primary .card-subtitle {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* Quick Action Strip below cards */
+    .quick-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(42, 96, 168, 0.16);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-secondary);
+      font-size: clamp(0.74rem, 0.84vw, 0.78rem);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition:
+        transform 180ms var(--ease-out-Quint),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .chip-btn:hover {
+        background: var(--blue-soft);
+        border-color: rgba(42, 96, 168, 0.32);
+        color: var(--blue-primary);
+      }
+    }
+
+    .chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chip-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .chip-code {
+      font-weight: 600;
+      color: var(--blue-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition:
+        transform 220ms var(--ease-out-Quint),
+        opacity 180ms ease,
+        filter 220ms ease;
+    }
+
+    .icon-swap .ic-check {
+      opacity: 0;
+      transform: scale(0.5);
+      filter: blur(2px);
+      color: #10b981;
+    }
+
+    .chip-btn.is-copied .ic-default {
+      opacity: 0;
+      transform: scale(0.5);
+      filter: blur(2px);
+    }
+
+    .chip-btn.is-copied .ic-check {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    /* ==========================================================================
+       Right Column: Lively Animated Halftone Hand Artwork
+       ========================================================================== */
+    .art-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .art-stage {
+      position: relative;
+      width: min(100%, 440px);
+      aspect-ratio: 1 / 0.95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Animated Breathing Aura Behind Hand */
+    .art-glow {
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(62, 126, 212, 0.24) 0%, rgba(133, 188, 243, 0.1) 52%, transparent 72%);
+      filter: blur(20px);
+      z-index: 0;
+      animation: breatheGlow 4.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes breatheGlow {
+      from { transform: scale(0.9) translateY(6px); opacity: 0.65; }
+      to { transform: scale(1.1) translateY(-6px); opacity: 1; }
+    }
+
+    /* Expanding Signal Ripple Rings around the Hand ("Connected Beyond Distance") */
+    .signal-ring {
+      position: absolute;
+      width: 58%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(42, 96, 168, 0.22);
+      z-index: 1;
+      pointer-events: none;
+      animation: orbitSpin 26s linear infinite;
+    }
+
+    .signal-ring--outer {
+      width: 82%;
+      border-style: solid;
+      border-color: rgba(133, 188, 243, 0.22);
+      animation: pulseWave 4.4s var(--ease-out-expo) infinite;
+    }
+
+    .signal-ring--pulse2 {
+      width: 82%;
+      border-style: solid;
+      border-color: rgba(42, 96, 168, 0.16);
+      animation: pulseWave 4.4s var(--ease-out-expo) 2.2s infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseWave {
+      0% {
+        transform: scale(0.68);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.14);
+        opacity: 0;
+      }
+    }
+
+    /* Animated Doodle Accents Orbiting the Hand */
+    .hand-sparks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .spark-dot {
+      animation: sparkFloat 3.4s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .spark-dot--2 {
+      animation-delay: -1.2s;
+      animation-duration: 4.1s;
+    }
+
+    .spark-dot--3 {
+      animation-delay: -2.3s;
+      animation-duration: 3.7s;
+    }
+
+    .spark-wave {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 0;
+      animation: squiggleFlow 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes sparkFloat {
+      0% { transform: translateY(5px) scale(0.9); opacity: 0.65; }
+      100% { transform: translateY(-7px) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes squiggleFlow {
+      0% { stroke-dashoffset: 24; transform: translate(-2px, 2px); }
+      100% { stroke-dashoffset: -24; transform: translate(3px, -3px); }
+    }
+
+    /* Dynamic Hand Wrapper (handles mouse 3D tilt & click spring bounce) */
+    .hand-kinetic-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 320ms var(--ease-out-Quint);
+      will-change: transform;
+    }
+
+    .art-stage:hover .hand-kinetic-wrap {
+      transform: scale(1.045) rotate(-2deg);
+    }
+
+    .art-stage:active .hand-kinetic-wrap,
+    .hand-kinetic-wrap.is-bouncing {
+      transform: scale(0.95) rotate(3deg);
+      transition-duration: 140ms;
+    }
+
+    /* Continuous Expressive Writing / Gesturing Hand Keyframes */
+    .hand-artwork {
+      width: clamp(210px, 24.5vw, 350px);
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 20px 34px rgba(42, 96, 168, 0.2));
+      transform-origin: 54% 88%;
+      animation: handAliveGesture 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
+    }
+
+    @keyframes handAliveGesture {
+      0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+      22% {
+        transform: translate3d(-6px, -11px, 0) rotate(-3.4deg) scale(1.018);
+      }
+      48% {
+        transform: translate3d(5px, -6px, 0) rotate(2.2deg) scale(1.01);
+      }
+      74% {
+        transform: translate3d(-3px, -13px, 0) rotate(-1.8deg) scale(1.022);
+      }
+      100% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+    }
+
+    /* Live WIB Floating Pill (Clean & Subtle) */
+    .floating-clock {
+      position: absolute;
+      top: 6%;
+      left: 2%;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(42, 96, 168, 0.15);
+      box-shadow: 0 10px 24px -6px rgba(33, 78, 138, 0.15);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      animation: clockBob 5s ease-in-out -1.5s infinite alternate;
+    }
+
+    @keyframes clockBob {
+      from { transform: translateY(3px); }
+      to { transform: translateY(-4px); }
+    }
+
+    .clock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Bottom Rounded Blue Gradient Bar (Exact Match to Reference PNG)
+       ========================================================================== */
+    .bottom-bar-wrap {
+      width: 100%;
+      padding:
+        0
+        calc(clamp(10px, 3.5vw, 56px) + var(--safe-right))
+        0
+        calc(clamp(10px, 3.5vw, 56px) + var(--safe-left));
+      z-index: 10;
+    }
+
+    .bottom-bar {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      min-height: clamp(54px, 7.6vh, 80px);
+      padding:
+        12px
+        clamp(16px, 2.8vw, 36px)
+        calc(12px + var(--safe-bottom));
+      border-radius: 26px 26px 0 0;
+      background: linear-gradient(90deg, #2b61ab 0%, #5893d4 52%, #8ec5fa 100%);
+      box-shadow: var(--shadow-dock);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: dockSlideUp 0.72s var(--ease-drawer) 0.34s forwards;
+    }
+
+    @keyframes dockSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dock-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: clamp(0.75rem, 0.9vw, 0.84rem);
+      font-weight: 600;
+    }
+
+    .dock-org {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-org-short {
+      display: none;
+    }
+
+    .dock-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .dock-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .dock-kbd-tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(22, 36, 56, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: transform 180ms var(--ease-out-Quint), background-color 180ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dock-kbd-tip:hover {
+        background: rgba(22, 36, 56, 0.28);
+      }
+    }
+
+    .dock-kbd-tip:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       Sonner-Inspired Toast Notification
+       ========================================================================== */
+    .sonner-toaster {
+      position: fixed;
+      bottom: calc(22px + var(--safe-bottom));
+      right: calc(22px + var(--safe-right));
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .sonner-toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 250px;
+      max-width: min(360px, calc(100vw - 32px));
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: #162438;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 12px 32px -6px rgba(15, 23, 42, 0.36),
+        0 2px 6px rgba(15, 23, 42, 0.2);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.35;
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+      filter: blur(4px);
+      transition:
+        transform 340ms var(--ease-out-Quint),
+        opacity 240ms ease,
+        filter 260ms ease;
+    }
+
+    .sonner-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .sonner-toast-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sonner-toast-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* ==========================================================================
+       Vaul-Inspired Quick Info Drawer / Bottom Sheet
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.38);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 360ms var(--ease-drawer);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .vaul-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 95;
+      width: min(100vw, 540px);
+      max-height: min(86dvh, 620px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px clamp(16px, 4vw, 24px) calc(24px + var(--safe-bottom));
+      border-radius: 24px 24px 0 0;
+      background: #ffffff;
+      border: 1px solid rgba(42, 96, 168, 0.14);
+      box-shadow: 0 -12px 48px rgba(15, 23, 42, 0.22);
+      transform: translate(-50%, 104%);
+      transition: transform 440ms var(--ease-drawer);
+      will-change: transform;
+    }
+
+    .vaul-sheet.is-open {
+      transform: translate(-50%, 0%);
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 0 auto 16px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 160ms var(--ease-out-Quint), background-color 160ms ease;
+    }
+
+    .sheet-close:hover {
+      background: #e2e8f0;
+    }
+
+    .sheet-close:active {
+      transform: scale(0.92);
+    }
+
+    .sheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid rgba(42, 96, 168, 0.1);
+    }
+
+    .sheet-row-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sheet-row-label {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .sheet-row-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    /* ==========================================================================
+       Multi-Device Responsive Breakpoints
+       ========================================================================== */
+
+    /* 1. Ultra-Wide / 2K / 4K Displays */
+    @media (min-width: 1600px) {
+      :root {
+        --container-max: 1480px;
+      }
+      .cards-grid {
+        gap: 18px;
+      }
+      .link-card {
+        padding: 22px 24px;
+      }
+      .art-stage {
+        max-width: 490px;
+      }
+      .hand-artwork {
+        width: 380px;
+      }
+    }
+
+    /* 2. Short-Height Laptops (e.g. 1366x768 / 1280x720) */
+    @media (min-width: 1025px) and (max-height: 760px) {
+      .site-header {
+        padding-top: 12px;
+        padding-bottom: 4px;
+      }
+      .brand-bps img {
+        max-height: 38px;
+      }
+      .brand-berakhlak img {
+        max-height: 42px;
+      }
+      .stage {
+        padding-top: 6px;
+        padding-bottom: 10px;
+        gap: 28px;
+      }
+      .hero-col {
+        gap: 14px;
+      }
+      .hero-title {
+        font-size: clamp(2rem, 3.2vw, 2.75rem);
+      }
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      .link-card {
+        padding: 13px 16px;
+        gap: 8px;
+        border-radius: 15px;
+      }
+      .card-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+      .card-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+      .art-stage {
+        max-width: 340px;
+      }
+      .hand-artwork {
+        width: clamp(195px, 20vw, 255px);
+      }
+      .bottom-bar {
+        min-height: 50px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+    }
+
+    /* 3. Tablet Portrait & Small Laptops (<= 1024px) */
+    @media (max-width: 1024px) {
+      :root {
+        --decor-opacity: 0.5;
+      }
+
+      .stage {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 10px;
+        padding-bottom: 16px;
+      }
+
+      .hero-col {
+        max-width: 720px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .art-col {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .art-stage {
+        width: 100%;
+        max-width: 310px;
+        aspect-ratio: 1 / 0.88;
+      }
+
+      .hand-artwork {
+        width: clamp(165px, 28vw, 225px);
+      }
+
+      .kbd-hint,
+      .dock-kbd-tip .kbd-only {
+        display: none;
+      }
+    }
+
+    /* 4. Smartphones (<= 680px) */
+    @media (max-width: 680px) {
+      :root {
+        --decor-opacity: 0.28;
+        --gutter-x: 16px;
+      }
+
+      .corner-top-right {
+        width: 68px;
+      }
+
+      .loop-bottom-left,
+      .wave-bottom-right {
+        width: 96px;
+        bottom: 58px;
+      }
+
+      .site-header {
+        padding-top: calc(12px + var(--safe-top));
+        padding-bottom: 6px;
+      }
+
+      .brand-bps {
+        max-width: 63%;
+      }
+
+      .brand-berakhlak {
+        max-width: 33%;
+      }
+
+      .brand-bps img {
+        max-height: clamp(24px, 7.2vw, 33px);
+      }
+
+      .brand-berakhlak img {
+        max-height: clamp(26px, 7.8vw, 36px);
+      }
+
+      .hero-col {
+        gap: 14px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.75rem, 7.6vw, 2.3rem);
+      }
+
+      .hero-subtitle {
+        font-size: clamp(0.95rem, 4vw, 1.12rem);
+      }
+
+      /* Single-column horizontal cards on phones */
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .link-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 13px;
+        padding: 13px 15px;
+        border-radius: 16px;
+      }
+
+      .card-top {
+        flex-shrink: 0;
+      }
+
+      .card-meta-right {
+        display: none;
+      }
+
+      .link-card::after {
+        content: "";
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-left: auto;
+        background-color: rgba(42, 96, 168, 0.07);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232a60a8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .link-card--primary::after {
+        background-color: rgba(255, 255, 255, 0.18);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
+      }
+
+      .card-body {
+        flex: 1;
+        gap: 2px;
+      }
+
+      .card-title {
+        font-size: 0.94rem;
+      }
+
+      .card-subtitle {
+        font-size: 0.74rem;
+        line-height: 1.36;
+      }
+
+      .quick-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .quick-strip .chip-btn:first-child {
+        grid-column: 1 / -1;
+      }
+
+      /* Animated hand showcase centered cleanly on mobile */
+      .art-stage {
+        max-width: 230px;
+        aspect-ratio: 1 / 0.86;
+      }
+
+      .hand-artwork {
+        width: clamp(135px, 38vw, 175px);
+      }
+
+      .floating-clock {
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: none;
+        white-space: nowrap;
+        padding: 5px 11px;
+        font-size: 0.7rem;
+      }
+
+      .bottom-bar-wrap {
+        padding-left: calc(8px + var(--safe-left));
+        padding-right: calc(8px + var(--safe-right));
+      }
+
+      .bottom-bar {
+        border-radius: 20px 20px 0 0;
+        padding: 11px 14px calc(11px + var(--safe-bottom));
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .dock-left {
+        font-size: 0.72rem;
+        gap: 7px;
+        flex: 1 1 auto;
+      }
+
+      .dock-org-full {
+        display: none;
+      }
+
+      .dock-org-short {
+        display: inline;
+      }
+
+      .dock-kbd-tip {
+        padding: 5px 10px;
+        font-size: 0.71rem;
+        min-height: 32px;
+      }
+
+      .sheet-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .sheet-row .chip-btn {
+        width: 100%;
+      }
+
+      .sonner-toaster {
+        left: calc(14px + var(--safe-left));
+        right: calc(14px + var(--safe-right));
+        bottom: calc(14px + var(--safe-bottom));
+      }
+
+      .sonner-toast {
+        min-width: 0;
+        max-width: 100%;
+      }
+    }
+
+    /* 5. Compact / Foldable Outer Screens (<= 375px) */
+    @media (max-width: 375px) {
+      :root {
+        --gutter-x: 13px;
+      }
+
+      .brand-bps img {
+        max-height: 22px;
+      }
+
+      .brand-berakhlak img {
+        max-height: 24px;
+      }
+
+      .hero-title {
+        font-size: 1.58rem;
+      }
+
+      .link-card {
+        padding: 11px 12px;
+        gap: 10px;
+      }
+
+      .card-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .quick-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .art-stage {
+        max-width: 195px;
+      }
+
+      .hand-artwork {
+        width: 125px;
+      }
+    }
+
+    /* 6. Phone Landscape Mode */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .stage {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+        align-items: center;
+        gap: 18px;
+        padding-top: 6px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .link-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 6px;
+      }
+
+      .link-card::after {
+        display: none;
+      }
+
+      .card-meta-right {
+        display: inline-flex;
+      }
+
+      .art-stage {
+        max-width: 210px;
+      }
+
+      .hand-artwork {
+        width: clamp(120px, 20vw, 165px);
+      }
+
+      .floating-clock {
+        top: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Background Canvas Matching Reference PNG -->
+  <div class="canvas-decor" aria-hidden="true">
+    <svg class="bg-ribbon-svg" viewBox="0 0 1920 1080" fill="none" preserveAspectRatio="xMidYMid slice">
+      <path
+        class="ribbon-path"
+        d="M -80 730 C 310 680, 740 490, 720 205 C 705 -15, 360 -40, 335 230 C 312 495, 670 675, 1045 450 C 1310 290, 1340 -60, 1135 -60 C 940 -60, 895 265, 1095 435 C 1320 625, 1730 470, 1790 -50"
+        stroke="#F3F4F6"
+        stroke-width="105"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <svg class="corner-top-right" viewBox="0 0 170 110" fill="none">
+      <path
+        d="M 22 -10 C 38 45, 92 82, 180 78"
+        stroke="#2A60A8"
+        stroke-width="28"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <svg class="loop-bottom-left" viewBox="0 0 270 430" fill="none">
+      <path
+        d="M -25 25 C 32 72, 65 148, 22 198 C -15 240, -52 195, -10 158 C 42 112, 148 168, 145 255 C 142 332, 32 355, 8 298 C -12 250, 62 222, 132 262 C 195 298, 232 360, 248 425"
+        stroke="#2A60A8"
+        stroke-width="26"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <svg class="wave-bottom-right" viewBox="0 0 260 390" fill="none">
+      <path
+        d="M 22 380 C 26 322, 74 302, 138 308 C 172 311, 178 296, 162 264 C 138 214, 152 152, 222 158 C 258 162, 260 132, 250 92 C 238 42, 258 12, 280 -10"
+        stroke="#85BCF3"
+        stroke-width="26"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <!-- Header: BPS Provinsi Sumatera Barat & BerAKHLAK -->
+  <header class="site-header">
+    <a href="https://sumbar.bps.go.id" target="_blank" rel="noopener noreferrer" class="brand-bps reveal" style="--delay: 40ms;" aria-label="Badan Pusat Statistik Provinsi Sumatera Barat">
+      <img src="assets/bps-sumbar-logo.png" alt="Logo Badan Pusat Statistik Provinsi Sumatera Barat" width="880" height="126" />
+    </a>
+    <div class="brand-berakhlak reveal" style="--delay: 90ms;">
+      <img src="assets/berakhlak-logo.png" alt="Logo BerAKHLAK" width="310" height="114" />
+    </div>
+  </header>
+
+  <!-- Main Single-Page Stage -->
+  <main class="stage">
+    <!-- Left Column: Clean Title + Subtitle + 4 Link Cards -->
+    <section class="hero-col" aria-labelledby="wfa-heading">
+      <div class="headline-group">
+        <h1 id="wfa-heading" class="hero-title reveal" style="--delay: 140ms;">
+          Work From Anywhere
+        </h1>
+        <p class="hero-subtitle reveal" style="--delay: 195ms;">
+          Connected Beyond Distance
+        </p>
+      </div>
+
+      <!-- Interactive Cards Grid with Shared Hover Spotlight -->
+      <div class="cards-wrapper">
+        <div class="cards-grid" id="cardsGrid">
+          <div class="hover-spotlight" id="hoverSpotlight" aria-hidden="true"></div>
+
+          <!-- 1. Link Zoom -->
+          <a
+            href="https://us06web.zoom.us/j/81672647641?pwd=D0blSIzmLgQjxgdC3vLCLo9Tfj9UQx.1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-card link-card--primary reveal"
+            style="--delay: 250ms;"
+            data-shortcut="1"
+            data-label="Zoom Meeting"
+          >
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14v-4z" />
+                  <rect x="3" y="6" width="12" height="12" rx="2.5" />
+                </svg>
+              </div>
+              <div class="card-meta-right">
+                <kbd class="kbd-hint" title="Tekan angka 1">1</kbd>
+                <span class="card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Zoom Meeting</span>
+              <h2 class="card-title">Gabung Zoom</h2>
+              <p class="card-subtitle">ID: 816 7264 7641</p>
+            </div>
+          </a>
+
+          <!-- 2. Link Presensi -->
+          <a
+            href="https://daftarhadir.web.bps.go.id/#/go/iys7x"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-card reveal"
+            style="--delay: 300ms;"
+            data-shortcut="2"
+            data-label="Presensi Kehadiran"
+          >
+            <div class="card-top">
+              <div class="card-icon card-icon--presensi" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                </svg>
+              </div>
+              <div class="card-meta-right">
+                <kbd class="kbd-hint" title="Tekan angka 2">2</kbd>
+                <span class="card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Daftar Hadir</span>
+              <h2 class="card-title">Presensi</h2>
+              <p class="card-subtitle">Isi kehadiran rapat</p>
+            </div>
+          </a>
+
+          <!-- 3. Link Materi -->
+          <a
+            href="https://drive.google.com/drive/folders/1vmaaOYcXIPC3e7J7gO-u5PSFo6U8IfCZ?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-card reveal"
+            style="--delay: 350ms;"
+            data-shortcut="3"
+            data-label="Materi"
+          >
+            <div class="card-top">
+              <div class="card-icon card-icon--materi" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
+                  <line x1="12" y1="11" x2="12" y2="17" />
+                  <polyline points="9 14 12 17 15 14" />
+                </svg>
+              </div>
+              <div class="card-meta-right">
+                <kbd class="kbd-hint" title="Tekan angka 3">3</kbd>
+                <span class="card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Google Drive</span>
+              <h2 class="card-title">Materi</h2>
+              <p class="card-subtitle">Paparan &amp; dokumen rapat</p>
+            </div>
+          </a>
+
+          <!-- 4. Link Virtual Background WFA -->
+          <a
+            href="https://drive.google.com/file/d/1UEACP1O9Z2VeRvKMtw9LM6CTSV8aObXp/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-card reveal"
+            style="--delay: 400ms;"
+            data-shortcut="4"
+            data-label="Virtual Background WFA"
+          >
+            <div class="card-top">
+              <div class="card-icon card-icon--vb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2.5" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+              </div>
+              <div class="card-meta-right">
+                <kbd class="kbd-hint" title="Tekan angka 4">4</kbd>
+                <span class="card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Aset Zoom</span>
+              <h2 class="card-title">Virtual Background WFA</h2>
+              <p class="card-subtitle">Unduh latar belakang resmi</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Copy Utilities -->
+      <div class="quick-strip reveal" style="--delay: 450ms;">
+        <button type="button" class="chip-btn" id="btnCopyZoomId" data-copy="81672647641" data-toast="Meeting ID Zoom (816 7264 7641) disalin">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="ic-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          <span>Salin ID: <span class="chip-code">816 7264 7641</span></span>
+        </button>
+
+        <button type="button" class="chip-btn" id="btnCopyZoomLink" data-copy="https://us06web.zoom.us/j/81672647641?pwd=D0blSIzmLgQjxgdC3vLCLo9Tfj9UQx.1" data-toast="Link Zoom disalin">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="ic-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+            </svg>
+            <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          <span>Salin Link Zoom</span>
+        </button>
+
+        <button type="button" class="chip-btn" id="btnOpenDetail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>Ringkasan</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Column: Lively Animated Halftone Hand Illustration -->
+    <aside class="art-col reveal" style="--delay: 220ms;" aria-label="Ilustrasi Work From Anywhere">
+      <div class="art-stage" id="artStage" title="Klik untuk interaksi">
+        <div class="art-glow" aria-hidden="true"></div>
+        <div class="signal-ring" aria-hidden="true"></div>
+        <div class="signal-ring signal-ring--outer" aria-hidden="true"></div>
+        <div class="signal-ring signal-ring--pulse2" aria-hidden="true"></div>
+
+        <!-- Animated Vector Motion Sparks Around Hand -->
+        <svg class="hand-sparks" viewBox="0 0 400 380" fill="none" aria-hidden="true">
+          <!-- Pen tip motion wave -->
+          <path
+            class="spark-wave"
+            d="M 52 108 Q 68 92, 86 106 T 120 102"
+            stroke="#4E88D4"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            opacity="0.7"
+          />
+          <!-- Floating accent nodes -->
+          <circle class="spark-dot" cx="326" cy="88" r="6" fill="#85BCF3" />
+          <circle class="spark-dot spark-dot--2" cx="76" cy="264" r="5" fill="#2A60A8" opacity="0.7" />
+          <circle class="spark-dot spark-dot--3" cx="338" cy="272" r="7" fill="#4E88D4" opacity="0.55" />
+          <!-- Small kinetic plus / star near top right -->
+          <g class="spark-dot spark-dot--2" stroke="#2A60A8" stroke-width="2.6" stroke-linecap="round" opacity="0.65">
+            <line x1="292" y1="48" x2="292" y2="60" />
+            <line x1="286" y1="54" x2="298" y2="54" />
+          </g>
+        </svg>
+
+        <!-- Clean Live WIB Clock Pill -->
+        <div class="floating-clock">
+          <span class="clock-dot" aria-hidden="true"></span>
+          <span class="js-clock">--:-- WIB</span>
+        </div>
+
+        <!-- Animated Hand Wrapper -->
+        <div class="hand-kinetic-wrap" id="handKinetic">
+          <img
+            src="assets/hand-illustration.png"
+            alt="Ilustrasi Work From Anywhere"
+            class="hand-artwork"
+            id="handArtwork"
+            width="680"
+            height="711"
+          />
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom Rounded Blue Gradient Bar (Matching Reference PNG Footer Shape) -->
+  <footer class="bottom-bar-wrap">
+    <div class="bottom-bar">
+      <div class="dock-left">
+        <span class="dock-pill">WFA</span>
+        <span class="dock-org dock-org-full">Badan Pusat Statistik Provinsi Sumatera Barat</span>
+        <span class="dock-org dock-org-short">BPS Provinsi Sumatera Barat</span>
+      </div>
+      <div class="dock-right">
+        <button type="button" class="dock-kbd-tip" id="btnDockInfo" title="Lihat ringkasan tautan">
+          <span class="kbd-only">Pintasan 1&ndash;4 &bull;</span>
+          <span>Ringkasan Tautan</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vaul-Style Bottom Sheet for Meeting Details -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <section class="vaul-sheet" id="vaulSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 class="sheet-title" id="sheetTitle">Ringkasan Tautan WFA</h2>
+      <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="Tutup panel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-list">
+      <div class="sheet-row">
+        <div class="sheet-row-info">
+          <div class="sheet-row-label">Zoom Meeting ID</div>
+          <div class="sheet-row-val">816 7264 7641</div>
+        </div>
+        <button type="button" class="chip-btn" data-copy="81672647641" data-toast="Zoom Meeting ID disalin">Salin ID</button>
+      </div>
+      <div class="sheet-row">
+        <div class="sheet-row-info">
+          <div class="sheet-row-label">Presensi Kehadiran</div>
+          <div class="sheet-row-val">Daftar Hadir BPS</div>
+        </div>
+        <button type="button" class="chip-btn" data-copy="https://daftarhadir.web.bps.go.id/#/go/iys7x" data-toast="Link Presensi disalin">Salin Link</button>
+      </div>
+      <div class="sheet-row">
+        <div class="sheet-row-info">
+          <div class="sheet-row-label">Materi Rapat</div>
+          <div class="sheet-row-val">Folder Google Drive</div>
+        </div>
+        <button type="button" class="chip-btn" data-copy="https://drive.google.com/drive/folders/1vmaaOYcXIPC3e7J7gO-u5PSFo6U8IfCZ?usp=sharing" data-toast="Link Materi disalin">Salin Link</button>
+      </div>
+      <div class="sheet-row">
+        <div class="sheet-row-info">
+          <div class="sheet-row-label">Virtual Background WFA</div>
+          <div class="sheet-row-val">File Google Drive</div>
+        </div>
+        <button type="button" class="chip-btn" data-copy="https://drive.google.com/file/d/1UEACP1O9Z2VeRvKMtw9LM6CTSV8aObXp/view?usp=sharing" data-toast="Link Virtual Background disalin">Salin Link</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sonner-Style Toast Container -->
+  <div class="sonner-toaster" id="sonnerToaster" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      /* ----------------------------------------------------------------------
+         1. Emil Kowalski Magnetic Shared Hover Spotlight + Card Radial Sheen
+         ---------------------------------------------------------------------- */
+      const grid = document.getElementById('cardsGrid');
+      const spotlight = document.getElementById('hoverSpotlight');
+      const cards = Array.from(document.querySelectorAll('.link-card'));
+
+      function moveSpotlight(card) {
+        if (!grid || !spotlight || !finePointerQuery.matches || !card) return;
+        const gridRect = grid.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const x = cardRect.left - gridRect.left;
+        const y = cardRect.top - gridRect.top;
+
+        spotlight.style.width = `${cardRect.width + 10}px`;
+        spotlight.style.height = `${cardRect.height + 10}px`;
+        spotlight.style.transform = `translate3d(${x - 5}px, ${y - 5}px, 0)`;
+        spotlight.style.opacity = '1';
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('pointerenter', () => moveSpotlight(card));
+        card.addEventListener('pointermove', (e) => {
+          if (!finePointerQuery.matches) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      if (grid && spotlight) {
+        grid.addEventListener('pointerleave', () => {
+          spotlight.style.opacity = '0';
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Interactive Spring Parallax & Click Gesture on Hand Illustration
+         ---------------------------------------------------------------------- */
+      const artStage = document.getElementById('artStage');
+      const handKinetic = document.getElementById('handKinetic');
+
+      if (artStage && handKinetic) {
+        window.addEventListener('pointermove', (e) => {
+          if (!finePointerQuery.matches || window.innerWidth <= 1024) return;
+          const nx = (e.clientX / window.innerWidth - 0.5) * 16;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 14;
+          const rot = (e.clientX / window.innerWidth - 0.5) * 5;
+          handKinetic.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+        }, { passive: true });
+
+        artStage.addEventListener('click', () => {
+          handKinetic.classList.remove('is-bouncing');
+          void handKinetic.offsetWidth;
+          handKinetic.classList.add('is-bouncing');
+          setTimeout(() => handKinetic.classList.remove('is-bouncing'), 220);
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        if (spotlight) spotlight.style.opacity = '0';
+        if (handKinetic && (!finePointerQuery.matches || window.innerWidth <= 1024)) {
+          handKinetic.style.transform = '';
+        }
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         3. Sonner-Inspired Spring Toast Notification
+         ---------------------------------------------------------------------- */
+      const toaster = document.getElementById('sonnerToaster');
+
+      function showToast(message) {
+        if (!toaster) return;
+        while (toaster.children.length >= 3) {
+          toaster.firstElementChild.remove();
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'sonner-toast';
+        toast.innerHTML = `
+          <span class="sonner-toast-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span>${message}</span>
+        `;
+        toaster.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            toast.classList.add('is-visible');
+          });
+        });
+
+        setTimeout(() => {
+          toast.classList.remove('is-visible');
+          setTimeout(() => toast.remove(), 340);
+        }, 2600);
+      }
+
+      /* ----------------------------------------------------------------------
+         4. Copy-to-Clipboard with Emil Kowalski Icon Crossfade + Scale
+         ---------------------------------------------------------------------- */
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.getAttribute('data-copy');
+          const msg = btn.getAttribute('data-toast') || 'Tersalin ke papan klip';
+          try {
+            await copyText(val);
+            btn.classList.add('is-copied');
+            showToast(msg);
+            setTimeout(() => btn.classList.remove('is-copied'), 1700);
+          } catch (_) {
+            showToast('Gagal menyalin teks');
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. Vaul-Inspired Bottom Sheet Drawer + Touch Swipe-Down to Dismiss
+         ---------------------------------------------------------------------- */
+      const sheet = document.getElementById('vaulSheet');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const btnOpenDetail = document.getElementById('btnOpenDetail');
+      const btnDockInfo = document.getElementById('btnDockInfo');
+      const btnCloseSheet = document.getElementById('btnCloseSheet');
+
+      function setSheetOpen(open) {
+        if (!sheet || !backdrop) return;
+        sheet.style.transform = '';
+        sheet.classList.toggle('is-open', open);
+        backdrop.classList.toggle('is-open', open);
+        sheet.setAttribute('aria-hidden', String(!open));
+        backdrop.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (btnOpenDetail) btnOpenDetail.addEventListener('click', () => setSheetOpen(true));
+      if (btnDockInfo) btnDockInfo.addEventListener('click', () => setSheetOpen(true));
+      if (btnCloseSheet) btnCloseSheet.addEventListener('click', () => setSheetOpen(false));
+      if (backdrop) backdrop.addEventListener('click', () => setSheetOpen(false));
+
+      if (sheet) {
+        let startY = 0;
+        let currentDeltaY = 0;
+        let dragging = false;
+
+        sheet.addEventListener('touchstart', (e) => {
+          if (!sheet.classList.contains('is-open') || sheet.scrollTop > 0) return;
+          startY = e.touches[0].clientY;
+          currentDeltaY = 0;
+          dragging = true;
+          sheet.style.transition = 'none';
+        }, { passive: true });
+
+        sheet.addEventListener('touchmove', (e) => {
+          if (!dragging) return;
+          const dy = e.touches[0].clientY - startY;
+          if (dy > 0) {
+            currentDeltaY = dy;
+            sheet.style.transform = `translate(-50%, ${dy}px)`;
+          }
+        }, { passive: true });
+
+        sheet.addEventListener('touchend', () => {
+          if (!dragging) return;
+          dragging = false;
+          sheet.style.transition = '';
+          if (currentDeltaY > 85) {
+            setSheetOpen(false);
+          } else {
+            sheet.style.transform = '';
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. Keyboard Shortcuts (1-4 to open links, Esc to close drawer)
+         ---------------------------------------------------------------------- */
+      window.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === 'Escape') {
+          setSheetOpen(false);
+          return;
+        }
+
+        const matchedCard = cards.find((c) => c.getAttribute('data-shortcut') === e.key);
+        if (matchedCard) {
+          e.preventDefault();
+          matchedCard.focus();
+          showToast(`Membuka ${matchedCard.getAttribute('data-label')}...`);
+          window.open(matchedCard.href, '_blank', 'noopener,noreferrer');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         7. Live WIB Clock
+         ---------------------------------------------------------------------- */
+      const clockEls = document.querySelectorAll('.js-clock');
+      function updateClock() {
+        if (!clockEls.length) return;
+        let text;
+        try {
+          const fmt = new Intl.DateTimeFormat('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+            timeZone: 'Asia/Jakarta'
+          }).format(new Date()).replace(/\./g, ':');
+          text = `${fmt} WIB`;
+        } catch (_) {
+          text = new Date().toTimeString().slice(0, 8) + ' WIB';
+        }
+        clockEls.forEach((el) => { el.textContent = text; });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    })();
+  </script>
+</body>
+</html>
