@@ -277,7 +277,7 @@
       padding:
         clamp(8px, 1.6vh, 18px)
         calc(var(--gutter-x) + var(--safe-right))
-        clamp(12px, 2vh, 22px)
+        0px
         calc(var(--gutter-x) + var(--safe-left));
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -291,6 +291,7 @@
       display: flex;
       flex-direction: column;
       gap: clamp(14px, 2.1vh, 22px);
+      padding-bottom: clamp(16px, 2.6vh, 28px);
     }
 
     .headline-group {
@@ -693,24 +694,29 @@
     }
 
     /* ==========================================================================
-       Right Column: 80% Scaled Lively Animated Hand + Soft Translucent Accents
+       Right Column: Hand Illustration Flush to Bottom Bar + Soft Cloud Collar
        ========================================================================== */
     .art-col {
       position: relative;
+      align-self: stretch;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       min-width: 0;
+      overflow: visible;
     }
 
     .art-stage {
       position: relative;
-      width: min(100%, 350px);
-      aspect-ratio: 1 / 0.94;
+      width: min(100%, 360px);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
+      padding-top: 26px;
+      /* Pull down slightly so wrist tucks cleanly behind the bottom bar & cloud collar */
+      margin-bottom: -14px;
       cursor: pointer;
       user-select: none;
     }
@@ -718,7 +724,8 @@
     /* Softened Breathing Aura */
     .art-glow {
       position: absolute;
-      width: 70%;
+      bottom: 8%;
+      width: 72%;
       aspect-ratio: 1;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(62, 126, 212, 0.16) 0%, rgba(133, 188, 243, 0.06) 54%, transparent 74%);
@@ -735,6 +742,7 @@
     /* Subtle Translucent Signal Ripple Rings */
     .signal-ring {
       position: absolute;
+      bottom: 12%;
       width: 58%;
       aspect-ratio: 1;
       border-radius: 50%;
@@ -745,14 +753,16 @@
     }
 
     .signal-ring--outer {
-      width: 82%;
+      bottom: 4%;
+      width: 80%;
       border-style: solid;
       border-color: rgba(133, 188, 243, 0.15);
       animation: pulseWave 4.6s var(--ease-out-expo) infinite;
     }
 
     .signal-ring--pulse2 {
-      width: 82%;
+      bottom: 4%;
+      width: 80%;
       border-style: solid;
       border-color: rgba(42, 96, 168, 0.1);
       animation: pulseWave 4.6s var(--ease-out-expo) 2.3s infinite;
@@ -824,65 +834,107 @@
       position: relative;
       z-index: 2;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
+      transform-origin: 55% 100%;
       transition: transform 320ms var(--ease-out-Quint);
       will-change: transform;
     }
 
     .art-stage:hover .hand-kinetic-wrap {
-      transform: scale(1.04) rotate(-2deg);
+      transform: scale(1.035) rotate(-1.8deg);
     }
 
     .art-stage:active .hand-kinetic-wrap,
     .hand-kinetic-wrap.is-bouncing {
-      transform: scale(0.95) rotate(3deg);
+      transform: scale(0.96) rotate(2.5deg);
       transition-duration: 140ms;
     }
 
-    /* 80% Scaled Hand Artwork with Lively Gesture */
+    /* Hand Artwork Pivoting from Bottom Wrist (Never Lifts & Exposes Cut Edge) */
     .hand-artwork {
-      width: clamp(168px, 19.5vw, 275px);
+      width: clamp(190px, 21.5vw, 300px);
       height: auto;
       user-select: none;
       -webkit-user-drag: none;
-      opacity: 0.96;
-      filter: drop-shadow(0 16px 28px rgba(42, 96, 168, 0.15));
-      transform-origin: 54% 88%;
+      opacity: 0.97;
+      filter: drop-shadow(0 14px 26px rgba(42, 96, 168, 0.15));
+      transform-origin: 54% 98%;
       animation: handAliveGesture 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
       will-change: transform;
     }
 
+    /* Rotational & lateral writing motion anchored at the wrist so bottom stays tucked */
     @keyframes handAliveGesture {
       0% {
-        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+        transform: translate3d(0px, 4px, 0) rotate(0deg) scale(1);
       }
-      22% {
-        transform: translate3d(-5px, -9px, 0) rotate(-3.2deg) scale(1.016);
+      25% {
+        transform: translate3d(-4px, 2px, 0) rotate(-3.4deg) scale(1.018);
       }
-      48% {
-        transform: translate3d(4px, -5px, 0) rotate(2deg) scale(1.008);
+      52% {
+        transform: translate3d(4px, 5px, 0) rotate(2.2deg) scale(1.01);
       }
-      74% {
-        transform: translate3d(-3px, -11px, 0) rotate(-1.6deg) scale(1.02);
+      78% {
+        transform: translate3d(-2px, 1px, 0) rotate(-1.8deg) scale(1.022);
       }
       100% {
-        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+        transform: translate3d(0px, 4px, 0) rotate(0deg) scale(1);
       }
+    }
+
+    /* Layered Animated Cloud Cushion Covering the Wrist Base */
+    .hand-cloud-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      transform: translateX(-50%);
+      width: 112%;
+      max-width: 390px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 -6px 16px rgba(42, 96, 168, 0.09));
+    }
+
+    .hand-cloud-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .cloud-layer-back {
+      animation: cloudDriftBack 5.2s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+    }
+
+    .cloud-layer-front {
+      animation: cloudDriftFront 4.3s ease-in-out -1.4s infinite alternate;
+      transform-origin: center bottom;
+    }
+
+    @keyframes cloudDriftBack {
+      0% { transform: translateX(-4px) scaleY(0.98); }
+      100% { transform: translateX(5px) scaleY(1.03); }
+    }
+
+    @keyframes cloudDriftFront {
+      0% { transform: translateX(4px) translateY(1px); }
+      100% { transform: translateX(-4px) translateY(-2px); }
     }
 
     /* Translucent Frosted WIB Clock Pill */
     .floating-clock {
       position: absolute;
-      top: 5%;
+      top: 4%;
       left: 2%;
-      z-index: 4;
+      z-index: 5;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(42, 96, 168, 0.11);
@@ -1282,15 +1334,16 @@
 
       .stage {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 12px;
         padding-top: 8px;
-        padding-bottom: 14px;
+        padding-bottom: 0;
       }
 
       .hero-col {
         max-width: 620px;
         width: 100%;
         margin: 0 auto;
+        padding-bottom: 4px;
       }
 
       .art-col {
@@ -1301,12 +1354,13 @@
 
       .art-stage {
         width: 100%;
-        max-width: 255px;
-        aspect-ratio: 1 / 0.88;
+        max-width: 260px;
+        padding-top: 22px;
+        margin-bottom: -12px;
       }
 
       .hand-artwork {
-        width: clamp(140px, 24vw, 190px);
+        width: clamp(150px, 25vw, 200px);
       }
 
       .kbd-hint,
@@ -1425,12 +1479,13 @@
       }
 
       .art-stage {
-        max-width: 190px;
-        aspect-ratio: 1 / 0.85;
+        max-width: 205px;
+        padding-top: 24px;
+        margin-bottom: -10px;
       }
 
       .hand-artwork {
-        width: clamp(112px, 32vw, 148px);
+        width: clamp(124px, 34vw, 158px);
       }
 
       .floating-clock {
@@ -1854,7 +1909,7 @@
           <span class="js-clock">--:-- WIB</span>
         </div>
 
-        <!-- Animated Hand Wrapper -->
+        <!-- Animated Hand Wrapper (Anchored to Bottom Bar) -->
         <div class="hand-kinetic-wrap" id="handKinetic">
           <img
             src="assets/hand-illustration.png"
@@ -1864,6 +1919,37 @@
             width="680"
             height="711"
           />
+        </div>
+
+        <!-- Soft Layered Animated Cloud Collar Concealing the Wrist Seam -->
+        <div class="hand-cloud-wrap" aria-hidden="true">
+          <svg class="hand-cloud-svg" viewBox="0 0 380 92" fill="none">
+            <defs>
+              <linearGradient id="cloudBackGrad" x1="190" y1="6" x2="190" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DCEBFF" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#8EC5FA" stop-opacity="0.45" />
+              </linearGradient>
+              <linearGradient id="cloudFrontGrad" x1="190" y1="14" x2="190" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                <stop offset="68%" stop-color="#F2F7FF" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#D9EAFF" stop-opacity="0.9" />
+              </linearGradient>
+            </defs>
+            <!-- Back sky-tinted cloud puffs -->
+            <path
+              class="cloud-layer-back"
+              d="M 24 88 C 20 66, 38 48, 60 52 C 68 32, 92 22, 114 31 C 130 12, 164 10, 184 27 C 204 8, 242 10, 258 32 C 280 22, 308 32, 316 53 C 338 49, 358 65, 354 88 Z"
+              fill="url(#cloudBackGrad)"
+            />
+            <!-- Front crisp creamy-white cloud collar -->
+            <path
+              class="cloud-layer-front"
+              d="M 10 90 C 8 70, 26 56, 46 60 C 56 41, 82 34, 102 44 C 118 24, 154 20, 176 38 C 196 19, 234 21, 252 42 C 272 32, 298 40, 308 59 C 330 54, 352 68, 350 90 Z"
+              fill="url(#cloudFrontGrad)"
+              stroke="rgba(133, 188, 243, 0.32)"
+              stroke-width="1.2"
+            />
+          </svg>
         </div>
       </div>
     </aside>
@@ -1983,9 +2069,9 @@
       if (artStage && handKinetic) {
         window.addEventListener('pointermove', (e) => {
           if (!finePointerQuery.matches || window.innerWidth <= 1024) return;
-          const nx = (e.clientX / window.innerWidth - 0.5) * 14;
-          const ny = (e.clientY / window.innerHeight - 0.5) * 12;
-          const rot = (e.clientX / window.innerWidth - 0.5) * 4.5;
+          const nx = (e.clientX / window.innerWidth - 0.5) * 12;
+          const ny = Math.max(0, (e.clientY / window.innerHeight - 0.5) * 6);
+          const rot = (e.clientX / window.innerWidth - 0.5) * 4;
           handKinetic.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
         }, { passive: true });
 
