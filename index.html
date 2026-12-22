@@ -15,21 +15,22 @@
   <style>
     /* ==========================================================================
        Emil Kowalski Motion Design System & BPS Sumbar WFA Visual Tokens
+       Scaled to crisp ~80% visual density with airy translucent surfaces
        ========================================================================== */
     :root {
       --bg-canvas: #ffffff;
-      --bg-subtle: #f7f9fc;
+      --bg-subtle: rgba(247, 249, 252, 0.72);
       --blue-deep: #214e8a;
       --blue-primary: #2a60a8;
       --blue-mid: #4e88d4;
       --blue-sky: #85bcf3;
-      --blue-soft: #eef5ff;
-      --blue-border: rgba(42, 96, 168, 0.14);
-      --blue-border-hover: rgba(42, 96, 168, 0.34);
+      --blue-soft: rgba(238, 245, 255, 0.75);
+      --blue-border: rgba(42, 96, 168, 0.11);
+      --blue-border-hover: rgba(42, 96, 168, 0.28);
 
       --text-primary: #162438;
-      --text-secondary: #516278;
-      --text-muted: #7b8ba1;
+      --text-secondary: rgba(81, 98, 120, 0.88);
+      --text-muted: rgba(123, 139, 161, 0.85);
 
       --accent-presensi: #0d9488;
       --accent-materi: #d97706;
@@ -39,18 +40,17 @@
       --ease-out-Quint: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
 
-      /* Shadows */
+      /* Lighter, cleaner shadows for airy 80% look */
       --shadow-card:
-        0 1px 2px rgba(22, 36, 56, 0.04),
-        0 8px 24px -6px rgba(42, 96, 168, 0.08);
+        0 1px 2px rgba(22, 36, 56, 0.025),
+        0 8px 22px -8px rgba(42, 96, 168, 0.07);
       --shadow-card-hover:
-        0 2px 4px rgba(22, 36, 56, 0.05),
-        0 18px 38px -10px rgba(42, 96, 168, 0.18);
+        0 2px 5px rgba(22, 36, 56, 0.04),
+        0 16px 32px -10px rgba(42, 96, 168, 0.15);
       --shadow-dock:
-        0 -4px 28px rgba(42, 96, 168, 0.22),
-        0 10px 30px rgba(33, 78, 138, 0.25);
+        0 -4px 24px rgba(42, 96, 168, 0.14),
+        0 8px 24px rgba(33, 78, 138, 0.16);
 
       /* Safe Area Insets */
       --safe-top: env(safe-area-inset-top, 0px);
@@ -58,8 +58,10 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
 
-      --gutter-x: clamp(16px, 4.2vw, 60px);
-      --container-max: 1340px;
+      /* 80% Proportional Container & Spacing */
+      --gutter-x: clamp(16px, 4vw, 52px);
+      --container-max: 1080px;
+      --decor-opacity: 0.38;
     }
 
     *, *::before, *::after {
@@ -72,6 +74,8 @@
 
     html {
       height: 100%;
+      /* 80% proportional typography base on desktop, scaling smoothly for mobile readability */
+      font-size: 84%;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
       scroll-behavior: smooth;
@@ -101,7 +105,7 @@
     }
 
     /* ==========================================================================
-       Decorative Vector Layers (Faithful to Gray Green Bold Pitch Deck PNG)
+       Softened Translucent Decorative Vector Layers (Not Busy / Tidak Keramean)
        ========================================================================== */
     .canvas-decor {
       position: fixed;
@@ -117,6 +121,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      opacity: 0.52;
     }
 
     .ribbon-path {
@@ -131,40 +136,40 @@
 
     .corner-top-right {
       position: absolute;
-      top: -12px;
-      right: -12px;
-      width: clamp(72px, 9.5vw, 155px);
+      top: -10px;
+      right: -10px;
+      width: clamp(58px, 7.6vw, 122px);
       height: auto;
       opacity: 0;
-      transform: translate(16px, -16px);
+      transform: translate(14px, -14px);
       animation: cornerIn 0.75s var(--ease-out-Quint) 0.15s forwards;
     }
 
     .loop-bottom-left {
       position: absolute;
       left: -14px;
-      bottom: clamp(48px, 7vh, 84px);
-      width: clamp(95px, 14vw, 245px);
+      bottom: clamp(40px, 6vh, 68px);
+      width: clamp(78px, 11vw, 192px);
       height: auto;
       opacity: 0;
-      transform: translate(-18px, 18px);
+      transform: translate(-16px, 16px);
       animation: cornerIn 0.85s var(--ease-out-Quint) 0.22s forwards;
     }
 
     .wave-bottom-right {
       position: absolute;
       right: -10px;
-      bottom: clamp(46px, 7vh, 82px);
-      width: clamp(90px, 13vw, 230px);
+      bottom: clamp(38px, 6vh, 66px);
+      width: clamp(74px, 10.5vw, 182px);
       height: auto;
       opacity: 0;
-      transform: translate(18px, 18px);
+      transform: translate(16px, 16px);
       animation: cornerIn 0.85s var(--ease-out-Quint) 0.28s forwards;
     }
 
     @keyframes cornerIn {
       to {
-        opacity: var(--decor-opacity, 1);
+        opacity: var(--decor-opacity, 0.38);
         transform: translate(0, 0);
       }
     }
@@ -175,7 +180,7 @@
     .reveal {
       opacity: 0;
       filter: blur(6px);
-      transform: translateY(14px) scale(0.985);
+      transform: translateY(12px) scale(0.985);
       animation: emilReveal 0.68s var(--ease-out-Quint) forwards;
       animation-delay: var(--delay, 0ms);
       will-change: transform, opacity, filter;
@@ -185,7 +190,7 @@
       0% {
         opacity: 0;
         filter: blur(6px);
-        transform: translateY(14px) scale(0.985);
+        transform: translateY(12px) scale(0.985);
       }
       100% {
         opacity: 1;
@@ -195,16 +200,16 @@
     }
 
     /* ==========================================================================
-       Top Header Bar (BPS Provinsi Sumatera Barat + BerAKHLAK)
+       Top Header Bar (80% Proportional Logos)
        ========================================================================== */
     .site-header {
       width: 100%;
       max-width: var(--container-max);
       margin: 0 auto;
       padding:
-        calc(clamp(14px, 2.6vh, 30px) + var(--safe-top))
+        calc(clamp(14px, 2.4vh, 26px) + var(--safe-top))
         calc(var(--gutter-x) + var(--safe-right))
-        8px
+        6px
         calc(var(--gutter-x) + var(--safe-left));
       display: flex;
       align-items: center;
@@ -220,11 +225,13 @@
       flex: 1 1 auto;
       max-width: 66%;
       text-decoration: none;
+      opacity: 0.94;
       transition: transform 220ms var(--ease-out-Quint), opacity 220ms ease;
     }
 
     .brand-bps:hover {
       transform: translateY(-1px);
+      opacity: 1;
     }
 
     .brand-bps:active {
@@ -232,7 +239,7 @@
     }
 
     .brand-bps img {
-      max-height: clamp(26px, 3.8vw, 52px);
+      max-height: clamp(22px, 3.1vw, 41px);
       width: auto;
       height: auto;
       max-width: 100%;
@@ -247,10 +254,11 @@
       flex: 0 1 auto;
       max-width: 30%;
       min-width: 0;
+      opacity: 0.92;
     }
 
     .brand-berakhlak img {
-      max-height: clamp(28px, 4.1vw, 58px);
+      max-height: clamp(24px, 3.3vw, 46px);
       width: auto;
       height: auto;
       max-width: 100%;
@@ -259,7 +267,7 @@
     }
 
     /* ==========================================================================
-       Main Content Stage (Adaptive Fluid Layout Across All Devices)
+       Main Content Stage (80% Compact & Balanced Viewport Grid)
        ========================================================================== */
     .stage {
       flex: 1;
@@ -267,14 +275,14 @@
       max-width: var(--container-max);
       margin: 0 auto;
       padding:
-        clamp(8px, 1.8vh, 22px)
+        clamp(8px, 1.6vh, 18px)
         calc(var(--gutter-x) + var(--safe-right))
-        clamp(14px, 2.4vh, 26px)
+        clamp(12px, 2vh, 22px)
         calc(var(--gutter-x) + var(--safe-left));
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
-      gap: clamp(20px, 3.8vw, 56px);
+      gap: clamp(18px, 3.4vw, 46px);
       z-index: 5;
     }
 
@@ -282,18 +290,18 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: clamp(16px, 2.5vh, 28px);
+      gap: clamp(14px, 2.1vh, 22px);
     }
 
     .headline-group {
       display: flex;
       flex-direction: column;
-      gap: clamp(2px, 0.6vh, 6px);
+      gap: 4px;
     }
 
     .hero-title {
       font-weight: 800;
-      font-size: clamp(1.95rem, 4.1vw, 3.65rem);
+      font-size: clamp(1.85rem, 3.5vw, 3.1rem);
       line-height: 1.08;
       letter-spacing: -0.025em;
       color: var(--blue-primary);
@@ -302,15 +310,15 @@
 
     .hero-subtitle {
       font-weight: 500;
-      font-size: clamp(1rem, 1.65vw, 1.42rem);
+      font-size: clamp(0.96rem, 1.4vw, 1.24rem);
       line-height: 1.35;
       color: var(--blue-primary);
       letter-spacing: -0.005em;
-      opacity: 0.9;
+      opacity: 0.78;
     }
 
     /* ==========================================================================
-       Interactive Cards Grid (Emil Kowalski Shared Highlight + Tactile Press)
+       Translucent Glassmorphic Cards Grid (Emil Kowalski Motion)
        ========================================================================== */
     .cards-wrapper {
       position: relative;
@@ -321,15 +329,15 @@
       position: relative;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(10px, 1.2vw, 15px);
+      gap: clamp(9px, 1vw, 13px);
     }
 
     .hover-spotlight {
       position: absolute;
       top: 0;
       left: 0;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(42, 96, 168, 0.055), rgba(133, 188, 243, 0.12));
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(42, 96, 168, 0.045), rgba(133, 188, 243, 0.1));
       pointer-events: none;
       opacity: 0;
       z-index: 0;
@@ -345,16 +353,17 @@
       position: relative;
       z-index: 1;
       min-width: 0;
-      min-height: 48px;
+      min-height: 44px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(10px, 1.4vh, 14px);
-      padding: clamp(14px, 1.6vw, 19px) clamp(15px, 1.7vw, 20px);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      gap: clamp(8px, 1.2vh, 12px);
+      padding: clamp(12px, 1.35vw, 16px) clamp(13px, 1.45vw, 18px);
+      border-radius: 16px;
+      /* Soft translucent frosted glass card */
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
       border: 1px solid var(--blue-border);
       box-shadow: var(--shadow-card);
       text-decoration: none;
@@ -370,13 +379,21 @@
       will-change: transform;
     }
 
+    /* Primary Zoom Card — slightly translucent luminous blue glass */
     .link-card--primary {
-      background: linear-gradient(145deg, #24579c 0%, #2f6ec0 58%, #4d8ee0 100%);
-      border-color: rgba(33, 78, 138, 0.4);
+      background: linear-gradient(
+        145deg,
+        rgba(36, 87, 156, 0.9) 0%,
+        rgba(47, 110, 192, 0.86) 58%,
+        rgba(77, 142, 224, 0.84) 100%
+      );
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border-color: rgba(42, 96, 168, 0.28);
       color: #ffffff;
       box-shadow:
-        0 2px 6px rgba(33, 78, 138, 0.16),
-        0 14px 30px -8px rgba(42, 96, 168, 0.38);
+        0 2px 6px rgba(33, 78, 138, 0.12),
+        0 12px 26px -8px rgba(42, 96, 168, 0.3);
     }
 
     .link-card::before {
@@ -384,8 +401,8 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(42, 96, 168, 0.08),
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(42, 96, 168, 0.065),
         transparent 65%
       );
       opacity: 0;
@@ -395,24 +412,31 @@
 
     .link-card--primary::before {
       background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.2),
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.18),
         transparent 65%
       );
     }
 
     @media (hover: hover) and (pointer: fine) {
       .link-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2.5px);
+        background: rgba(255, 255, 255, 0.84);
         border-color: var(--blue-border-hover);
         box-shadow: var(--shadow-card-hover);
       }
 
       .link-card--primary:hover {
+        background: linear-gradient(
+          145deg,
+          rgba(36, 87, 156, 0.96) 0%,
+          rgba(47, 110, 192, 0.94) 58%,
+          rgba(77, 142, 224, 0.92) 100%
+        );
         border-color: rgba(255, 255, 255, 0.45);
         box-shadow:
-          0 4px 10px rgba(33, 78, 138, 0.22),
-          0 22px 42px -10px rgba(42, 96, 168, 0.5);
+          0 4px 10px rgba(33, 78, 138, 0.18),
+          0 18px 36px -10px rgba(42, 96, 168, 0.42);
       }
 
       .link-card:hover::before {
@@ -442,13 +466,13 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .card-icon {
-      width: clamp(40px, 3.3vw, 44px);
-      height: clamp(40px, 3.3vw, 44px);
-      border-radius: 12px;
+      width: clamp(34px, 2.7vw, 38px);
+      height: clamp(34px, 2.7vw, 38px);
+      border-radius: 10px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -456,35 +480,35 @@
     }
 
     .card-icon svg {
-      width: 21px;
-      height: 21px;
+      width: 18px;
+      height: 18px;
     }
 
     .link-card--primary .card-icon {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
     }
 
     .card-icon--presensi {
-      background: rgba(13, 148, 136, 0.1);
+      background: rgba(13, 148, 136, 0.085);
       color: var(--accent-presensi);
     }
 
     .card-icon--materi {
-      background: rgba(217, 119, 6, 0.11);
+      background: rgba(217, 119, 6, 0.09);
       color: var(--accent-materi);
     }
 
     .card-icon--vb {
-      background: rgba(79, 70, 229, 0.1);
+      background: rgba(79, 70, 229, 0.085);
       color: var(--accent-vb);
     }
 
     .card-meta-right {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -492,43 +516,43 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 5px;
       font-size: 0.68rem;
       font-weight: 600;
-      background: rgba(22, 36, 56, 0.05);
-      border: 1px solid rgba(22, 36, 56, 0.09);
-      color: var(--text-muted);
+      background: rgba(22, 36, 56, 0.035);
+      border: 1px solid rgba(22, 36, 56, 0.07);
+      color: rgba(123, 139, 161, 0.78);
     }
 
     .link-card--primary .kbd-hint {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.25);
-      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .card-arrow {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: rgba(42, 96, 168, 0.06);
-      color: var(--blue-primary);
+      background: rgba(42, 96, 168, 0.05);
+      color: rgba(42, 96, 168, 0.82);
       transition: background-color 200ms ease, color 200ms ease;
       flex-shrink: 0;
     }
 
     .link-card--primary .card-arrow {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.15);
       color: #ffffff;
     }
 
     .card-arrow svg {
-      width: 15px;
-      height: 15px;
+      width: 13px;
+      height: 13px;
       transition: transform 220ms var(--ease-out-Quint);
     }
 
@@ -540,7 +564,7 @@
     }
 
     .card-tag {
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -548,11 +572,11 @@
     }
 
     .link-card--primary .card-tag {
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.74);
     }
 
     .card-title {
-      font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+      font-size: clamp(0.98rem, 1.08vw, 1.06rem);
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--text-primary);
@@ -564,36 +588,38 @@
     }
 
     .card-subtitle {
-      font-size: clamp(0.74rem, 0.84vw, 0.79rem);
-      line-height: 1.42;
+      font-size: clamp(0.76rem, 0.84vw, 0.82rem);
+      line-height: 1.4;
       color: var(--text-secondary);
       overflow-wrap: anywhere;
     }
 
     .link-card--primary .card-subtitle {
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.82);
     }
 
-    /* Quick Action Strip below cards */
+    /* Translucent Quick Action Strip below cards */
     .quick-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .chip-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 8px 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(42, 96, 168, 0.16);
-      background: rgba(255, 255, 255, 0.88);
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(42, 96, 168, 0.12);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--text-secondary);
-      font-size: clamp(0.74rem, 0.84vw, 0.78rem);
+      font-size: clamp(0.75rem, 0.84vw, 0.8rem);
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
@@ -607,8 +633,8 @@
 
     @media (hover: hover) and (pointer: fine) {
       .chip-btn:hover {
-        background: var(--blue-soft);
-        border-color: rgba(42, 96, 168, 0.32);
+        background: rgba(238, 245, 255, 0.85);
+        border-color: rgba(42, 96, 168, 0.26);
         color: var(--blue-primary);
       }
     }
@@ -618,8 +644,8 @@
     }
 
     .chip-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       flex-shrink: 0;
     }
 
@@ -631,8 +657,8 @@
 
     .icon-swap {
       position: relative;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
@@ -667,7 +693,7 @@
     }
 
     /* ==========================================================================
-       Right Column: Lively Animated Halftone Hand Artwork
+       Right Column: 80% Scaled Lively Animated Hand + Soft Translucent Accents
        ========================================================================== */
     .art-col {
       position: relative;
@@ -680,8 +706,8 @@
 
     .art-stage {
       position: relative;
-      width: min(100%, 440px);
-      aspect-ratio: 1 / 0.95;
+      width: min(100%, 350px);
+      aspect-ratio: 1 / 0.94;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -689,47 +715,47 @@
       user-select: none;
     }
 
-    /* Animated Breathing Aura Behind Hand */
+    /* Softened Breathing Aura */
     .art-glow {
       position: absolute;
-      width: 72%;
+      width: 70%;
       aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(62, 126, 212, 0.24) 0%, rgba(133, 188, 243, 0.1) 52%, transparent 72%);
+      background: radial-gradient(circle, rgba(62, 126, 212, 0.16) 0%, rgba(133, 188, 243, 0.06) 54%, transparent 74%);
       filter: blur(20px);
       z-index: 0;
-      animation: breatheGlow 4.2s ease-in-out infinite alternate;
+      animation: breatheGlow 4.4s ease-in-out infinite alternate;
     }
 
     @keyframes breatheGlow {
-      from { transform: scale(0.9) translateY(6px); opacity: 0.65; }
-      to { transform: scale(1.1) translateY(-6px); opacity: 1; }
+      from { transform: scale(0.9) translateY(5px); opacity: 0.55; }
+      to { transform: scale(1.08) translateY(-5px); opacity: 0.9; }
     }
 
-    /* Expanding Signal Ripple Rings around the Hand ("Connected Beyond Distance") */
+    /* Subtle Translucent Signal Ripple Rings */
     .signal-ring {
       position: absolute;
       width: 58%;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 1.5px dashed rgba(42, 96, 168, 0.22);
+      border: 1px dashed rgba(42, 96, 168, 0.13);
       z-index: 1;
       pointer-events: none;
-      animation: orbitSpin 26s linear infinite;
+      animation: orbitSpin 28s linear infinite;
     }
 
     .signal-ring--outer {
       width: 82%;
       border-style: solid;
-      border-color: rgba(133, 188, 243, 0.22);
-      animation: pulseWave 4.4s var(--ease-out-expo) infinite;
+      border-color: rgba(133, 188, 243, 0.15);
+      animation: pulseWave 4.6s var(--ease-out-expo) infinite;
     }
 
     .signal-ring--pulse2 {
       width: 82%;
       border-style: solid;
-      border-color: rgba(42, 96, 168, 0.16);
-      animation: pulseWave 4.4s var(--ease-out-expo) 2.2s infinite;
+      border-color: rgba(42, 96, 168, 0.1);
+      animation: pulseWave 4.6s var(--ease-out-expo) 2.3s infinite;
     }
 
     @keyframes orbitSpin {
@@ -743,7 +769,7 @@
         opacity: 0;
       }
       25% {
-        opacity: 0.85;
+        opacity: 0.65;
       }
       100% {
         transform: scale(1.14);
@@ -751,7 +777,7 @@
       }
     }
 
-    /* Animated Doodle Accents Orbiting the Hand */
+    /* Soft Translucent Motion Sparks */
     .hand-sparks {
       position: absolute;
       inset: 0;
@@ -759,41 +785,41 @@
       height: 100%;
       z-index: 3;
       pointer-events: none;
+      opacity: 0.52;
     }
 
     .spark-dot {
-      animation: sparkFloat 3.4s ease-in-out infinite alternate;
+      animation: sparkFloat 3.6s ease-in-out infinite alternate;
       transform-box: fill-box;
       transform-origin: center;
     }
 
     .spark-dot--2 {
       animation-delay: -1.2s;
-      animation-duration: 4.1s;
+      animation-duration: 4.2s;
     }
 
     .spark-dot--3 {
       animation-delay: -2.3s;
-      animation-duration: 3.7s;
+      animation-duration: 3.8s;
     }
 
     .spark-wave {
       stroke-dasharray: 90;
       stroke-dashoffset: 0;
-      animation: squiggleFlow 3.2s ease-in-out infinite alternate;
+      animation: squiggleFlow 3.4s ease-in-out infinite alternate;
     }
 
     @keyframes sparkFloat {
-      0% { transform: translateY(5px) scale(0.9); opacity: 0.65; }
-      100% { transform: translateY(-7px) scale(1.12); opacity: 1; }
+      0% { transform: translateY(4px) scale(0.9); opacity: 0.45; }
+      100% { transform: translateY(-6px) scale(1.08); opacity: 0.85; }
     }
 
     @keyframes squiggleFlow {
-      0% { stroke-dashoffset: 24; transform: translate(-2px, 2px); }
-      100% { stroke-dashoffset: -24; transform: translate(3px, -3px); }
+      0% { stroke-dashoffset: 22; transform: translate(-2px, 2px); }
+      100% { stroke-dashoffset: -22; transform: translate(2px, -2px); }
     }
 
-    /* Dynamic Hand Wrapper (handles mouse 3D tilt & click spring bounce) */
     .hand-kinetic-wrap {
       position: relative;
       z-index: 2;
@@ -805,7 +831,7 @@
     }
 
     .art-stage:hover .hand-kinetic-wrap {
-      transform: scale(1.045) rotate(-2deg);
+      transform: scale(1.04) rotate(-2deg);
     }
 
     .art-stage:active .hand-kinetic-wrap,
@@ -814,13 +840,14 @@
       transition-duration: 140ms;
     }
 
-    /* Continuous Expressive Writing / Gesturing Hand Keyframes */
+    /* 80% Scaled Hand Artwork with Lively Gesture */
     .hand-artwork {
-      width: clamp(210px, 24.5vw, 350px);
+      width: clamp(168px, 19.5vw, 275px);
       height: auto;
       user-select: none;
       -webkit-user-drag: none;
-      filter: drop-shadow(0 20px 34px rgba(42, 96, 168, 0.2));
+      opacity: 0.96;
+      filter: drop-shadow(0 16px 28px rgba(42, 96, 168, 0.15));
       transform-origin: 54% 88%;
       animation: handAliveGesture 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
       will-change: transform;
@@ -831,88 +858,96 @@
         transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
       }
       22% {
-        transform: translate3d(-6px, -11px, 0) rotate(-3.4deg) scale(1.018);
+        transform: translate3d(-5px, -9px, 0) rotate(-3.2deg) scale(1.016);
       }
       48% {
-        transform: translate3d(5px, -6px, 0) rotate(2.2deg) scale(1.01);
+        transform: translate3d(4px, -5px, 0) rotate(2deg) scale(1.008);
       }
       74% {
-        transform: translate3d(-3px, -13px, 0) rotate(-1.8deg) scale(1.022);
+        transform: translate3d(-3px, -11px, 0) rotate(-1.6deg) scale(1.02);
       }
       100% {
         transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
       }
     }
 
-    /* Live WIB Floating Pill (Clean & Subtle) */
+    /* Translucent Frosted WIB Clock Pill */
     .floating-clock {
       position: absolute;
-      top: 6%;
+      top: 5%;
       left: 2%;
       z-index: 4;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
+      gap: 7px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.68);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(42, 96, 168, 0.15);
-      box-shadow: 0 10px 24px -6px rgba(33, 78, 138, 0.15);
-      font-size: 0.76rem;
+      border: 1px solid rgba(42, 96, 168, 0.11);
+      box-shadow: 0 8px 20px -6px rgba(33, 78, 138, 0.1);
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--text-primary);
+      color: rgba(22, 36, 56, 0.85);
       font-variant-numeric: tabular-nums;
       animation: clockBob 5s ease-in-out -1.5s infinite alternate;
     }
 
     @keyframes clockBob {
-      from { transform: translateY(3px); }
-      to { transform: translateY(-4px); }
+      from { transform: translateY(2px); }
+      to { transform: translateY(-3px); }
     }
 
     .clock-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.18);
       flex-shrink: 0;
     }
 
     /* ==========================================================================
-       Bottom Rounded Blue Gradient Bar (Exact Match to Reference PNG)
+       Translucent Bottom Rounded Blue Gradient Bar (80% Proportional)
        ========================================================================== */
     .bottom-bar-wrap {
       width: 100%;
       padding:
         0
-        calc(clamp(10px, 3.5vw, 56px) + var(--safe-right))
+        calc(clamp(10px, 3.5vw, 52px) + var(--safe-right))
         0
-        calc(clamp(10px, 3.5vw, 56px) + var(--safe-left));
+        calc(clamp(10px, 3.5vw, 52px) + var(--safe-left));
       z-index: 10;
     }
 
     .bottom-bar {
       max-width: var(--container-max);
       margin: 0 auto;
-      min-height: clamp(54px, 7.6vh, 80px);
+      min-height: clamp(44px, 6.2vh, 62px);
       padding:
-        12px
-        clamp(16px, 2.8vw, 36px)
-        calc(12px + var(--safe-bottom));
-      border-radius: 26px 26px 0 0;
-      background: linear-gradient(90deg, #2b61ab 0%, #5893d4 52%, #8ec5fa 100%);
+        9px
+        clamp(14px, 2.4vw, 28px)
+        calc(9px + var(--safe-bottom));
+      border-radius: 22px 22px 0 0;
+      background: linear-gradient(
+        90deg,
+        rgba(43, 97, 171, 0.86) 0%,
+        rgba(88, 147, 212, 0.84) 52%,
+        rgba(142, 197, 250, 0.82) 100%
+      );
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
       box-shadow: var(--shadow-dock);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 18px;
+      gap: 8px 16px;
       color: #ffffff;
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(20px);
       animation: dockSlideUp 0.72s var(--ease-drawer) 0.34s forwards;
     }
 
@@ -926,10 +961,11 @@
     .dock-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
-      font-size: clamp(0.75rem, 0.9vw, 0.84rem);
-      font-weight: 600;
+      font-size: clamp(0.76rem, 0.88vw, 0.84rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .dock-org {
@@ -942,10 +978,10 @@
     }
 
     .dock-pill {
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -955,10 +991,10 @@
     .dock-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 0.76rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .dock-kbd-tip {
@@ -966,22 +1002,22 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 34px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(22, 36, 56, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      min-height: 30px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      background: rgba(22, 36, 56, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       cursor: pointer;
       touch-action: manipulation;
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 500;
       transition: transform 180ms var(--ease-out-Quint), background-color 180ms ease;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .dock-kbd-tip:hover {
-        background: rgba(22, 36, 56, 0.28);
+        background: rgba(22, 36, 56, 0.24);
       }
     }
 
@@ -990,16 +1026,16 @@
     }
 
     /* ==========================================================================
-       Sonner-Inspired Toast Notification
+       Sonner-Inspired Translucent Toast Notification
        ========================================================================== */
     .sonner-toaster {
       position: fixed;
-      bottom: calc(22px + var(--safe-bottom));
-      right: calc(22px + var(--safe-right));
+      bottom: calc(20px + var(--safe-bottom));
+      right: calc(20px + var(--safe-right));
       z-index: 120;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
     }
 
@@ -1007,22 +1043,24 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 11px;
-      min-width: 250px;
-      max-width: min(360px, calc(100vw - 32px));
-      padding: 12px 15px;
-      border-radius: 14px;
-      background: #162438;
+      gap: 10px;
+      min-width: 230px;
+      max-width: min(340px, calc(100vw - 32px));
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(22, 36, 56, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow:
-        0 12px 32px -6px rgba(15, 23, 42, 0.36),
-        0 2px 6px rgba(15, 23, 42, 0.2);
+        0 12px 28px -6px rgba(15, 23, 42, 0.3),
+        0 2px 6px rgba(15, 23, 42, 0.16);
       font-size: 0.8rem;
       font-weight: 500;
       line-height: 1.35;
       opacity: 0;
-      transform: translateY(18px) scale(0.94);
+      transform: translateY(16px) scale(0.94);
       filter: blur(4px);
       transition:
         transform 340ms var(--ease-out-Quint),
@@ -1037,8 +1075,8 @@
     }
 
     .sonner-toast-icon {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: rgba(16, 185, 129, 0.2);
       color: #34d399;
@@ -1048,18 +1086,18 @@
     }
 
     .sonner-toast-icon svg {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
     }
 
     /* ==========================================================================
-       Vaul-Inspired Quick Info Drawer / Bottom Sheet
+       Vaul-Inspired Translucent Frosted Drawer / Bottom Sheet
        ========================================================================== */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(15, 23, 42, 0.38);
+      background: rgba(15, 23, 42, 0.28);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       opacity: 0;
@@ -1077,15 +1115,17 @@
       left: 50%;
       bottom: 0;
       z-index: 95;
-      width: min(100vw, 540px);
-      max-height: min(86dvh, 620px);
+      width: min(100vw, 480px);
+      max-height: min(86dvh, 580px);
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 14px clamp(16px, 4vw, 24px) calc(24px + var(--safe-bottom));
-      border-radius: 24px 24px 0 0;
-      background: #ffffff;
+      padding: 12px clamp(16px, 3.6vw, 22px) calc(22px + var(--safe-bottom));
+      border-radius: 22px 22px 0 0;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
       border: 1px solid rgba(42, 96, 168, 0.14);
-      box-shadow: 0 -12px 48px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 -12px 44px rgba(15, 23, 42, 0.18);
       transform: translate(-50%, 104%);
       transition: transform 440ms var(--ease-drawer);
       will-change: transform;
@@ -1096,33 +1136,33 @@
     }
 
     .sheet-handle {
-      width: 42px;
-      height: 5px;
+      width: 38px;
+      height: 4px;
       border-radius: 999px;
-      background: #cbd5e1;
-      margin: 0 auto 16px;
+      background: rgba(148, 163, 184, 0.55);
+      margin: 0 auto 14px;
     }
 
     .sheet-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .sheet-title {
-      font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .sheet-close {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: none;
-      background: var(--bg-subtle);
+      background: rgba(22, 36, 56, 0.05);
       color: var(--text-secondary);
       display: grid;
       place-items: center;
@@ -1133,7 +1173,7 @@
     }
 
     .sheet-close:hover {
-      background: #e2e8f0;
+      background: rgba(22, 36, 56, 0.1);
     }
 
     .sheet-close:active {
@@ -1143,18 +1183,18 @@
     .sheet-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .sheet-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
       background: var(--bg-subtle);
-      border: 1px solid rgba(42, 96, 168, 0.1);
+      border: 1px solid rgba(42, 96, 168, 0.09);
     }
 
     .sheet-row-info {
@@ -1163,13 +1203,13 @@
     }
 
     .sheet-row-label {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       font-weight: 500;
     }
 
     .sheet-row-val {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
@@ -1177,114 +1217,96 @@
     }
 
     /* ==========================================================================
-       Multi-Device Responsive Breakpoints
+       Multi-Device Responsive Breakpoints (Preserving 80% Airy Scale)
        ========================================================================== */
 
     /* 1. Ultra-Wide / 2K / 4K Displays */
     @media (min-width: 1600px) {
       :root {
-        --container-max: 1480px;
-      }
-      .cards-grid {
-        gap: 18px;
-      }
-      .link-card {
-        padding: 22px 24px;
+        --container-max: 1180px;
       }
       .art-stage {
-        max-width: 490px;
+        max-width: 390px;
       }
       .hand-artwork {
-        width: 380px;
+        width: 295px;
       }
     }
 
     /* 2. Short-Height Laptops (e.g. 1366x768 / 1280x720) */
-    @media (min-width: 1025px) and (max-height: 760px) {
+    @media (min-width: 1025px) and (max-height: 740px) {
       .site-header {
-        padding-top: 12px;
+        padding-top: 10px;
         padding-bottom: 4px;
       }
       .brand-bps img {
-        max-height: 38px;
+        max-height: 31px;
       }
       .brand-berakhlak img {
-        max-height: 42px;
+        max-height: 34px;
       }
       .stage {
-        padding-top: 6px;
-        padding-bottom: 10px;
-        gap: 28px;
+        padding-top: 4px;
+        padding-bottom: 8px;
+        gap: 24px;
       }
       .hero-col {
-        gap: 14px;
-      }
-      .hero-title {
-        font-size: clamp(2rem, 3.2vw, 2.75rem);
-      }
-      .hero-subtitle {
-        font-size: 1.1rem;
+        gap: 12px;
       }
       .link-card {
-        padding: 13px 16px;
-        gap: 8px;
-        border-radius: 15px;
-      }
-      .card-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-      }
-      .card-icon svg {
-        width: 18px;
-        height: 18px;
+        padding: 11px 14px;
+        gap: 7px;
       }
       .art-stage {
-        max-width: 340px;
+        max-width: 280px;
       }
       .hand-artwork {
-        width: clamp(195px, 20vw, 255px);
+        width: clamp(155px, 17vw, 215px);
       }
       .bottom-bar {
-        min-height: 50px;
-        padding-top: 8px;
-        padding-bottom: 8px;
+        min-height: 42px;
+        padding-top: 7px;
+        padding-bottom: 7px;
       }
     }
 
     /* 3. Tablet Portrait & Small Laptops (<= 1024px) */
     @media (max-width: 1024px) {
+      html {
+        font-size: 88%;
+      }
+
       :root {
-        --decor-opacity: 0.5;
+        --decor-opacity: 0.3;
       }
 
       .stage {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding-top: 10px;
-        padding-bottom: 16px;
+        gap: 18px;
+        padding-top: 8px;
+        padding-bottom: 14px;
       }
 
       .hero-col {
-        max-width: 720px;
+        max-width: 620px;
         width: 100%;
         margin: 0 auto;
       }
 
       .art-col {
         width: 100%;
-        max-width: 420px;
+        max-width: 340px;
         margin: 0 auto;
       }
 
       .art-stage {
         width: 100%;
-        max-width: 310px;
+        max-width: 255px;
         aspect-ratio: 1 / 0.88;
       }
 
       .hand-artwork {
-        width: clamp(165px, 28vw, 225px);
+        width: clamp(140px, 24vw, 190px);
       }
 
       .kbd-hint,
@@ -1295,24 +1317,28 @@
 
     /* 4. Smartphones (<= 680px) */
     @media (max-width: 680px) {
+      html {
+        font-size: 90%;
+      }
+
       :root {
-        --decor-opacity: 0.28;
+        --decor-opacity: 0.2;
         --gutter-x: 16px;
       }
 
       .corner-top-right {
-        width: 68px;
+        width: 54px;
       }
 
       .loop-bottom-left,
       .wave-bottom-right {
-        width: 96px;
-        bottom: 58px;
+        width: 78px;
+        bottom: 48px;
       }
 
       .site-header {
-        padding-top: calc(12px + var(--safe-top));
-        padding-bottom: 6px;
+        padding-top: calc(10px + var(--safe-top));
+        padding-bottom: 4px;
       }
 
       .brand-bps {
@@ -1324,38 +1350,37 @@
       }
 
       .brand-bps img {
-        max-height: clamp(24px, 7.2vw, 33px);
+        max-height: clamp(20px, 6.2vw, 28px);
       }
 
       .brand-berakhlak img {
-        max-height: clamp(26px, 7.8vw, 36px);
+        max-height: clamp(22px, 6.6vw, 30px);
       }
 
       .hero-col {
-        gap: 14px;
+        gap: 12px;
       }
 
       .hero-title {
-        font-size: clamp(1.75rem, 7.6vw, 2.3rem);
+        font-size: clamp(1.55rem, 6.8vw, 2rem);
       }
 
       .hero-subtitle {
-        font-size: clamp(0.95rem, 4vw, 1.12rem);
+        font-size: clamp(0.88rem, 3.6vw, 1.02rem);
       }
 
-      /* Single-column horizontal cards on phones */
       .cards-grid {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 8px;
       }
 
       .link-card {
         flex-direction: row;
         align-items: center;
         justify-content: flex-start;
-        gap: 13px;
-        padding: 13px 15px;
-        border-radius: 16px;
+        gap: 12px;
+        padding: 11px 13px;
+        border-radius: 14px;
       }
 
       .card-top {
@@ -1368,54 +1393,44 @@
 
       .link-card::after {
         content: "";
-        width: 28px;
-        height: 28px;
+        width: 25px;
+        height: 25px;
         border-radius: 50%;
         flex-shrink: 0;
         margin-left: auto;
-        background-color: rgba(42, 96, 168, 0.07);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232a60a8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
+        background-color: rgba(42, 96, 168, 0.06);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%232a60a8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: center;
       }
 
       .link-card--primary::after {
-        background-color: rgba(255, 255, 255, 0.18);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
+        background-color: rgba(255, 255, 255, 0.16);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
       }
 
       .card-body {
         flex: 1;
-        gap: 2px;
-      }
-
-      .card-title {
-        font-size: 0.94rem;
-      }
-
-      .card-subtitle {
-        font-size: 0.74rem;
-        line-height: 1.36;
+        gap: 1px;
       }
 
       .quick-strip {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        gap: 7px;
       }
 
       .quick-strip .chip-btn:first-child {
         grid-column: 1 / -1;
       }
 
-      /* Animated hand showcase centered cleanly on mobile */
       .art-stage {
-        max-width: 230px;
-        aspect-ratio: 1 / 0.86;
+        max-width: 190px;
+        aspect-ratio: 1 / 0.85;
       }
 
       .hand-artwork {
-        width: clamp(135px, 38vw, 175px);
+        width: clamp(112px, 32vw, 148px);
       }
 
       .floating-clock {
@@ -1424,8 +1439,7 @@
         transform: translateX(-50%);
         animation: none;
         white-space: nowrap;
-        padding: 5px 11px;
-        font-size: 0.7rem;
+        padding: 4px 10px;
       }
 
       .bottom-bar-wrap {
@@ -1434,16 +1448,10 @@
       }
 
       .bottom-bar {
-        border-radius: 20px 20px 0 0;
-        padding: 11px 14px calc(11px + var(--safe-bottom));
+        border-radius: 18px 18px 0 0;
+        padding: 9px 12px calc(9px + var(--safe-bottom));
         justify-content: space-between;
         gap: 8px;
-      }
-
-      .dock-left {
-        font-size: 0.72rem;
-        gap: 7px;
-        flex: 1 1 auto;
       }
 
       .dock-org-full {
@@ -1454,16 +1462,10 @@
         display: inline;
       }
 
-      .dock-kbd-tip {
-        padding: 5px 10px;
-        font-size: 0.71rem;
-        min-height: 32px;
-      }
-
       .sheet-row {
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
+        gap: 7px;
       }
 
       .sheet-row .chip-btn {
@@ -1489,25 +1491,11 @@
       }
 
       .brand-bps img {
-        max-height: 22px;
+        max-height: 19px;
       }
 
       .brand-berakhlak img {
-        max-height: 24px;
-      }
-
-      .hero-title {
-        font-size: 1.58rem;
-      }
-
-      .link-card {
-        padding: 11px 12px;
-        gap: 10px;
-      }
-
-      .card-icon {
-        width: 36px;
-        height: 36px;
+        max-height: 21px;
       }
 
       .quick-strip {
@@ -1515,11 +1503,11 @@
       }
 
       .art-stage {
-        max-width: 195px;
+        max-width: 165px;
       }
 
       .hand-artwork {
-        width: 125px;
+        width: 104px;
       }
     }
 
@@ -1528,20 +1516,20 @@
       .stage {
         grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
         align-items: center;
-        gap: 18px;
-        padding-top: 6px;
+        gap: 16px;
+        padding-top: 4px;
       }
 
       .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        gap: 7px;
       }
 
       .link-card {
         flex-direction: column;
         align-items: stretch;
-        padding: 10px 12px;
-        gap: 6px;
+        padding: 9px 11px;
+        gap: 5px;
       }
 
       .link-card::after {
@@ -1553,11 +1541,11 @@
       }
 
       .art-stage {
-        max-width: 210px;
+        max-width: 175px;
       }
 
       .hand-artwork {
-        width: clamp(120px, 20vw, 165px);
+        width: clamp(100px, 17vw, 138px);
       }
 
       .floating-clock {
@@ -1584,14 +1572,14 @@
 </head>
 <body>
 
-  <!-- Decorative Background Canvas Matching Reference PNG -->
+  <!-- Soft Translucent Decorative Background Canvas -->
   <div class="canvas-decor" aria-hidden="true">
     <svg class="bg-ribbon-svg" viewBox="0 0 1920 1080" fill="none" preserveAspectRatio="xMidYMid slice">
       <path
         class="ribbon-path"
         d="M -80 730 C 310 680, 740 490, 720 205 C 705 -15, 360 -40, 335 230 C 312 495, 670 675, 1045 450 C 1310 290, 1340 -60, 1135 -60 C 940 -60, 895 265, 1095 435 C 1320 625, 1730 470, 1790 -50"
         stroke="#F3F4F6"
-        stroke-width="105"
+        stroke-width="96"
         stroke-linecap="round"
       />
     </svg>
@@ -1600,7 +1588,7 @@
       <path
         d="M 22 -10 C 38 45, 92 82, 180 78"
         stroke="#2A60A8"
-        stroke-width="28"
+        stroke-width="26"
         stroke-linecap="round"
       />
     </svg>
@@ -1609,7 +1597,7 @@
       <path
         d="M -25 25 C 32 72, 65 148, 22 198 C -15 240, -52 195, -10 158 C 42 112, 148 168, 145 255 C 142 332, 32 355, 8 298 C -12 250, 62 222, 132 262 C 195 298, 232 360, 248 425"
         stroke="#2A60A8"
-        stroke-width="26"
+        stroke-width="24"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
@@ -1619,7 +1607,7 @@
       <path
         d="M 22 380 C 26 322, 74 302, 138 308 C 172 311, 178 296, 162 264 C 138 214, 152 152, 222 158 C 258 162, 260 132, 250 92 C 238 42, 258 12, 280 -10"
         stroke="#85BCF3"
-        stroke-width="26"
+        stroke-width="24"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
@@ -1638,7 +1626,7 @@
 
   <!-- Main Single-Page Stage -->
   <main class="stage">
-    <!-- Left Column: Clean Title + Subtitle + 4 Link Cards -->
+    <!-- Left Column: Clean Title + Subtitle + 4 Translucent Link Cards -->
     <section class="hero-col" aria-labelledby="wfa-heading">
       <div class="headline-group">
         <h1 id="wfa-heading" class="hero-title reveal" style="--delay: 140ms;">
@@ -1833,7 +1821,7 @@
       </div>
     </section>
 
-    <!-- Right Column: Lively Animated Halftone Hand Illustration -->
+    <!-- Right Column: Lively Animated Halftone Hand Illustration (80% Scale & Airy) -->
     <aside class="art-col reveal" style="--delay: 220ms;" aria-label="Ilustrasi Work From Anywhere">
       <div class="art-stage" id="artStage" title="Klik untuk interaksi">
         <div class="art-glow" aria-hidden="true"></div>
@@ -1841,29 +1829,26 @@
         <div class="signal-ring signal-ring--outer" aria-hidden="true"></div>
         <div class="signal-ring signal-ring--pulse2" aria-hidden="true"></div>
 
-        <!-- Animated Vector Motion Sparks Around Hand -->
+        <!-- Subtle Translucent Motion Sparks Around Hand -->
         <svg class="hand-sparks" viewBox="0 0 400 380" fill="none" aria-hidden="true">
-          <!-- Pen tip motion wave -->
           <path
             class="spark-wave"
-            d="M 52 108 Q 68 92, 86 106 T 120 102"
+            d="M 56 110 Q 72 95, 88 108 T 120 104"
             stroke="#4E88D4"
-            stroke-width="3.2"
+            stroke-width="2.6"
             stroke-linecap="round"
-            opacity="0.7"
+            opacity="0.6"
           />
-          <!-- Floating accent nodes -->
-          <circle class="spark-dot" cx="326" cy="88" r="6" fill="#85BCF3" />
-          <circle class="spark-dot spark-dot--2" cx="76" cy="264" r="5" fill="#2A60A8" opacity="0.7" />
-          <circle class="spark-dot spark-dot--3" cx="338" cy="272" r="7" fill="#4E88D4" opacity="0.55" />
-          <!-- Small kinetic plus / star near top right -->
-          <g class="spark-dot spark-dot--2" stroke="#2A60A8" stroke-width="2.6" stroke-linecap="round" opacity="0.65">
-            <line x1="292" y1="48" x2="292" y2="60" />
-            <line x1="286" y1="54" x2="298" y2="54" />
+          <circle class="spark-dot" cx="322" cy="92" r="4.5" fill="#85BCF3" />
+          <circle class="spark-dot spark-dot--2" cx="80" cy="262" r="4" fill="#2A60A8" opacity="0.55" />
+          <circle class="spark-dot spark-dot--3" cx="334" cy="268" r="5" fill="#4E88D4" opacity="0.45" />
+          <g class="spark-dot spark-dot--2" stroke="#2A60A8" stroke-width="2.2" stroke-linecap="round" opacity="0.5">
+            <line x1="290" y1="52" x2="290" y2="62" />
+            <line x1="285" y1="57" x2="295" y2="57" />
           </g>
         </svg>
 
-        <!-- Clean Live WIB Clock Pill -->
+        <!-- Frosted Translucent WIB Clock Pill -->
         <div class="floating-clock">
           <span class="clock-dot" aria-hidden="true"></span>
           <span class="js-clock">--:-- WIB</span>
@@ -1884,7 +1869,7 @@
     </aside>
   </main>
 
-  <!-- Bottom Rounded Blue Gradient Bar (Matching Reference PNG Footer Shape) -->
+  <!-- Translucent Bottom Rounded Blue Gradient Bar -->
   <footer class="bottom-bar-wrap">
     <div class="bottom-bar">
       <div class="dock-left">
@@ -1901,14 +1886,14 @@
     </div>
   </footer>
 
-  <!-- Vaul-Style Bottom Sheet for Meeting Details -->
+  <!-- Vaul-Style Frosted Bottom Sheet for Meeting Details -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
   <section class="vaul-sheet" id="vaulSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="sheet-header">
       <h2 class="sheet-title" id="sheetTitle">Ringkasan Tautan WFA</h2>
       <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="Tutup panel">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
@@ -1967,9 +1952,9 @@
         const x = cardRect.left - gridRect.left;
         const y = cardRect.top - gridRect.top;
 
-        spotlight.style.width = `${cardRect.width + 10}px`;
-        spotlight.style.height = `${cardRect.height + 10}px`;
-        spotlight.style.transform = `translate3d(${x - 5}px, ${y - 5}px, 0)`;
+        spotlight.style.width = `${cardRect.width + 8}px`;
+        spotlight.style.height = `${cardRect.height + 8}px`;
+        spotlight.style.transform = `translate3d(${x - 4}px, ${y - 4}px, 0)`;
         spotlight.style.opacity = '1';
       }
 
@@ -1998,9 +1983,9 @@
       if (artStage && handKinetic) {
         window.addEventListener('pointermove', (e) => {
           if (!finePointerQuery.matches || window.innerWidth <= 1024) return;
-          const nx = (e.clientX / window.innerWidth - 0.5) * 16;
-          const ny = (e.clientY / window.innerHeight - 0.5) * 14;
-          const rot = (e.clientX / window.innerWidth - 0.5) * 5;
+          const nx = (e.clientX / window.innerWidth - 0.5) * 14;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 12;
+          const rot = (e.clientX / window.innerWidth - 0.5) * 4.5;
           handKinetic.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
         }, { passive: true });
 
