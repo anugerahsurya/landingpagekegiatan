@@ -1731,8 +1731,9 @@
             </div>
           </a>
 
-          <!-- 2. Link Presensi -->
+          <!-- 2. Link Presensi (Dynamic by Date WIB) -->
           <a
+            id="cardPresensi"
             href="https://daftarhadir.web.bps.go.id/#/go/Bbs-W"
             target="_blank"
             rel="noopener noreferrer"
@@ -1759,9 +1760,9 @@
               </div>
             </div>
             <div class="card-body">
-              <span class="card-tag">Daftar Hadir</span>
+              <span class="card-tag" id="tagPresensi">Daftar Hadir</span>
               <h2 class="card-title">Presensi</h2>
-              <p class="card-subtitle">Isi kehadiran rapat</p>
+              <p class="card-subtitle" id="subPresensi">Isi kehadiran rapat</p>
             </div>
           </a>
 
@@ -1996,9 +1997,9 @@
       <div class="sheet-row">
         <div class="sheet-row-info">
           <div class="sheet-row-label">Presensi Kehadiran</div>
-          <div class="sheet-row-val">Daftar Hadir BPS</div>
+          <div class="sheet-row-val" id="sheetValPresensi">Daftar Hadir BPS</div>
         </div>
-        <button type="button" class="chip-btn" data-copy="https://daftarhadir.web.bps.go.id/#/go/Bbs-W" data-toast="Link Presensi disalin">Salin Link</button>
+        <button type="button" class="chip-btn" id="btnCopyPresensi" data-copy="https://daftarhadir.web.bps.go.id/#/go/Bbs-W" data-toast="Link Presensi disalin">Salin Link</button>
       </div>
       <div class="sheet-row">
         <div class="sheet-row-info">
@@ -2238,10 +2239,83 @@
       });
 
       /* ----------------------------------------------------------------------
-         7. Live WIB Clock
+         7. Live WIB Clock & Dynamic Date-Based Presensi Link Switcher
          ---------------------------------------------------------------------- */
+      const PRESENSI_SCHEDULE = [
+        { date: '2026-12-28', label: '28 Des 2026', url: 'https://daftarhadir.web.bps.go.id/#/go/Bbs-W' },
+        { date: '2026-12-29', label: '29 Des 2026', url: 'https://daftarhadir.web.bps.go.id/#/go/2ALfr' },
+        { date: '2026-12-30', label: '30 Des 2026', url: 'https://daftarhadir.web.bps.go.id/#/go/d3D23' },
+        { date: '2026-12-31', label: '31 Des 2026', url: 'https://daftarhadir.web.bps.go.id/#/go/T681V' },
+        { date: '2027-01-04', label: '4 Jan 2027',  url: 'https://daftarhadir.web.bps.go.id/#/go/4TACN' }
+      ];
+
+      const cardPresensi = document.getElementById('cardPresensi');
+      const subPresensi = document.getElementById('subPresensi');
+      const sheetValPresensi = document.getElementById('sheetValPresensi');
+      const btnCopyPresensi = document.getElementById('btnCopyPresensi');
+      let lastResolvedDateKey = '';
+
+      function getWibDateKey(now) {
+        try {
+          // en-CA reliably outputs YYYY-MM-DD in the specified timezone
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Jakarta',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).format(now);
+        } catch (_) {
+          // Fallback: UTC+7 offset calculation
+          const wibMs = now.getTime() + (now.getTimezoneOffset() + 420) * 60000;
+          const wibDate = new Date(wibMs);
+          const y = wibDate.getFullYear();
+          const m = String(wibDate.getMonth() + 1).padStart(2, '0');
+          const d = String(wibDate.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        }
+      }
+
+      function resolvePresensiForDate(dateKey) {
+        // 1. Exact match on recorded date
+        const exact = PRESENSI_SCHEDULE.find((item) => item.date === dateKey);
+        if (exact) return exact;
+
+        // 2. Between/before periods: pick the next upcoming active period (e.g. 1-3 Jan 2027 -> 4 Jan 2027)
+        const upcoming = PRESENSI_SCHEDULE.find((item) => item.date > dateKey);
+        if (upcoming) return upcoming;
+
+        // 3. After the last scheduled date: keep the final period active
+        return PRESENSI_SCHEDULE[PRESENSI_SCHEDULE.length - 1];
+      }
+
+      function syncDynamicPresensi(now) {
+        const dateKey = getWibDateKey(now);
+        if (dateKey === lastResolvedDateKey) return;
+        lastResolvedDateKey = dateKey;
+
+        const active = resolvePresensiForDate(dateKey);
+        if (!active) return;
+
+        if (cardPresensi) {
+          cardPresensi.href = active.url;
+        }
+        if (subPresensi) {
+          subPresensi.textContent = `Periode ${active.label}`;
+        }
+        if (sheetValPresensi) {
+          sheetValPresensi.textContent = `Daftar Hadir (${active.label})`;
+        }
+        if (btnCopyPresensi) {
+          btnCopyPresensi.setAttribute('data-copy', active.url);
+          btnCopyPresensi.setAttribute('data-toast', `Link Presensi (${active.label}) disalin`);
+        }
+      }
+
       const clockEls = document.querySelectorAll('.js-clock');
       function updateClock() {
+        const now = new Date();
+        syncDynamicPresensi(now);
+
         if (!clockEls.length) return;
         let text;
         try {
@@ -2251,10 +2325,10 @@
             second: '2-digit',
             hour12: false,
             timeZone: 'Asia/Jakarta'
-          }).format(new Date()).replace(/\./g, ':');
+          }).format(now).replace(/\./g, ':');
           text = `${fmt} WIB`;
         } catch (_) {
-          text = new Date().toTimeString().slice(0, 8) + ' WIB';
+          text = now.toTimeString().slice(0, 8) + ' WIB';
         }
         clockEls.forEach((el) => { el.textContent = text; });
       }
